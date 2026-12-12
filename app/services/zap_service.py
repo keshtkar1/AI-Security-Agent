@@ -312,7 +312,7 @@ class ZAPService:
             return False
 
         # Exact application path boundary.
-        # When the target is at the host root (non-APEX / SPA targets,
+        # When the target is at the host root (
         # application_path == ""), every path on the authorized host is
         # in scope; only enforce the boundary when a concrete path exists.
         application_path = parsed_target.path.rstrip("/")
@@ -352,8 +352,7 @@ class ZAPService:
             "checksum",
             "ck",
             "p_session",
-            "apex_session",
-            "sid",
+                        "sid",
             "token",
             "access_token",
             "auth",
@@ -372,11 +371,7 @@ class ZAPService:
 
             query.append((key, value))
 
-        sanitized_path = re.sub(
-            r"(?i)(/ords/r/[^/?#]+/[^/?#]+/[^/?#]+/)\d{6,}(?=/|$)",
-            r"\1[MASKED]",
-            parsed.path
-        )
+        sanitized_path = parsed.path
 
         return urlunsplit((
             parsed.scheme,

@@ -1,0 +1,1589 @@
+{
+  "source": "BIS_ REQ _ MO775 _ Security Target_ Web_R1.05.01.docx",
+  "version": "R1.05.01",
+  "classes": {
+    "FAU": {
+      "fa": "رویدادنگاری",
+      "en": "Functional Security Audit",
+      "row": "1"
+    },
+    "FCS": {
+      "fa": "رمزنگاری",
+      "en": "Functional Cryptographic Key Management",
+      "row": "2"
+    },
+    "FIA": {
+      "fa": "شناسایی و احراز هویت",
+      "en": "Functional User Identification and Authentication",
+      "row": "3"
+    },
+    "FDP": {
+      "fa": "محافظت از داده‏ی کاربری",
+      "en": "Functional User Data Protection",
+      "row": "4"
+    },
+    "FMT": {
+      "fa": "مدیریت کارکرد امنیتی",
+      "en": "Functional Security Management",
+      "row": "5"
+    },
+    "FPT": {
+      "fa": "محافظت از کارکردهای امنیتی",
+      "en": "Protection of the TSF",
+      "row": "6"
+    },
+    "FTA": {
+      "fa": "کنترل نشست و دسترسی کاربر",
+      "en": "TOE Access",
+      "row": "7"
+    },
+    "FTP": {
+      "fa": "کانال ارتباطی امن",
+      "en": "Functional Trusted Path",
+      "row": "8"
+    }
+  },
+  "count": 154,
+  "indicators": [
+    {
+      "row": 1,
+      "id": "FAU_GEN_EXT.1.1",
+      "class": "FAU",
+      "class_fa": "رویدادنگاری",
+      "class_en": "Functional Security Audit",
+      "title": "",
+      "description": "محصول باید فراداده ضروری در رویداد را تولید نماید.",
+      "family": "FAU_GEN"
+    },
+    {
+      "row": 2,
+      "id": "FAU_GEN_EXT.1.2",
+      "class": "FAU",
+      "class_fa": "رویدادنگاری",
+      "class_en": "Functional Security Audit",
+      "title": "",
+      "description": "محصول باید هماهنگ‌سازی زمانی و استانداردسازی مهرهای زمانی را پیاده‌سازی نماید.",
+      "family": "FAU_GEN"
+    },
+    {
+      "row": 3,
+      "id": "FAU_GEN_EXT.1.3",
+      "class": "FAU",
+      "class_fa": "رویدادنگاری",
+      "class_en": "Functional Security Audit",
+      "title": "",
+      "description": "محصول باید از یک فرمت رویدادنگاری استاندارد و رایج استفاده نماید.",
+      "family": "FAU_GEN"
+    },
+    {
+      "row": 4,
+      "id": "FAU_GEN_EXT.1.4",
+      "class": "FAU",
+      "class_fa": "رویدادنگاری",
+      "class_en": "Functional Security Audit",
+      "title": "",
+      "description": "محصول باید سازوکارهای امنیتی برای جلوگیری از ثبت داده‌های حساس در یک رویداد را پیاده‌سازی نماید.",
+      "family": "FAU_GEN"
+    },
+    {
+      "row": 5,
+      "id": "FAU_GEN_EXT.1.5",
+      "class": "FAU",
+      "class_fa": "رویدادنگاری",
+      "class_en": "Functional Security Audit",
+      "title": "",
+      "description": "محصول باید تمامی رویدادهای مرتبط با احراز هویت را ثبت نماید.",
+      "family": "FAU_GEN"
+    },
+    {
+      "row": 6,
+      "id": "FAU_GEN_EXT.1.6",
+      "class": "FAU",
+      "class_fa": "رویدادنگاری",
+      "class_en": "Functional Security Audit",
+      "title": "",
+      "description": "محصول باید رویدادهای مرتبط با تلاش‌های ناموفق مجوزدهی را ثبت نماید.",
+      "family": "FAU_GEN"
+    },
+    {
+      "row": 7,
+      "id": "FAU_GEN_EXT.1.7",
+      "class": "FAU",
+      "class_fa": "رویدادنگاری",
+      "class_en": "Functional Security Audit",
+      "title": "",
+      "description": "محصول باید رویدادهای مرتبط با تلاش برای دور زدن کنترل‌های امنیتی را ثبت نماید.",
+      "family": "FAU_GEN"
+    },
+    {
+      "row": 8,
+      "id": "FAU_GEN_EXT.1.8",
+      "class": "FAU",
+      "class_fa": "رویدادنگاری",
+      "class_en": "Functional Security Audit",
+      "title": "",
+      "description": "محصول باید رویدادهای خطاهای پیش‌بینی نشده و شکست کنترل‌های امنیتی را ثبت نماید.",
+      "family": "FAU_GEN"
+    },
+    {
+      "row": 9,
+      "id": "FAU_STG_EXT.1.1",
+      "class": "FAU",
+      "class_fa": "رویدادنگاری",
+      "class_en": "Functional Security Audit",
+      "title": "",
+      "description": "محصول باید کدگذاری مناسب روی داده‌ها انجام دهد.",
+      "family": "FAU_STG"
+    },
+    {
+      "row": 10,
+      "id": "FAU_STG_EXT.1.2",
+      "class": "FAU",
+      "class_fa": "رویدادنگاری",
+      "class_en": "Functional Security Audit",
+      "title": "",
+      "description": "محصول باید رویدادها را در برابر دسترسی غیرمجاز و هرگونه تغییر محافظت نماید.",
+      "family": "FAU_STG"
+    },
+    {
+      "row": 11,
+      "id": "FCS_COP_EXT.1.1",
+      "class": "FCS",
+      "class_fa": "رمزنگاری",
+      "class_en": "Functional Cryptographic Key Management",
+      "title": "",
+      "description": "محصول باید پس از بررسی الگوریتم، اطمینان حاصل کند که پیاده‌سازی عملیات رمزنگاری تنها از کتابخانه‌های استاندارد استفاده می‌کند.",
+      "family": "FCS_COP"
+    },
+    {
+      "row": 12,
+      "id": "FCS_COP_EXT.1.2",
+      "class": "FCS",
+      "class_fa": "رمزنگاری",
+      "class_en": "Functional Cryptographic Key Management",
+      "title": "",
+      "description": "محصول باید تضمین کند که برای تمام سازوکارهای رمزنگاری، از الگوریتمهای استاندارد، با طول کلید مشخص استفاده می‌کند.",
+      "family": "FCS_COP"
+    },
+    {
+      "row": 13,
+      "id": "FCS_COP_EXT.1.3",
+      "class": "FCS",
+      "class_fa": "رمزنگاری",
+      "class_en": "Functional Cryptographic Key Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که در عملیات رمزنگاری به صورت امن مدیریت می‌شود.",
+      "family": "FCS_COP"
+    },
+    {
+      "row": 14,
+      "id": "FCS_COP_EXT.2.1",
+      "class": "FCS",
+      "class_fa": "رمزنگاری",
+      "class_en": "Functional Cryptographic Key Management",
+      "title": "",
+      "description": "محصول باید استفاده از مد‌های عملیاتی ناامن رمزهای بلوکی و طرح‌های Padding ضعیف خودداری کند.",
+      "family": "FCS_COP"
+    },
+    {
+      "row": 15,
+      "id": "FCS_COP_EXT.2.2",
+      "class": "FCS",
+      "class_fa": "رمزنگاری",
+      "class_en": "Functional Cryptographic Key Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که فقط از الگوریتم‌های رمزنگاری و مدهای عملیاتی مورد تأیید و مدرن استفاده می‌شود.",
+      "family": "FCS_COP"
+    },
+    {
+      "row": 16,
+      "id": "FCS_COP_EXT.2.3",
+      "class": "FCS",
+      "class_fa": "رمزنگاری",
+      "class_en": "Functional Cryptographic Key Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که یک الگوریتم احراز هویت پیام مورد تأیید برای داده‌های رمزگذاری‌شده در برابر تغییرات غیرمجاز استفاده شود.",
+      "family": "FCS_COP"
+    },
+    {
+      "row": 17,
+      "id": "FCS_COP_EXT.2.4",
+      "class": "FCS",
+      "class_fa": "رمزنگاری",
+      "class_en": "Functional Cryptographic Key Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که مقادیر یک‌بارمصرف رمزنگاری، برای یک زوج «کلید رمزنگاری و عنصر داده» مشخص، بیش از یک‌بار استفاده نشود.",
+      "family": "FCS_COP"
+    },
+    {
+      "row": 18,
+      "id": "FCS_COP_EXT.2.5",
+      "class": "FCS",
+      "class_fa": "رمزنگاری",
+      "class_en": "Functional Cryptographic Key Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که داده‌ها ابتدا رمزگذاری می‌شوند و سپس الگوریتم استاندارد MAC، برای تضمین صحت داده رمزگذاری‌شده ساخته شود.",
+      "family": "FCS_COP"
+    },
+    {
+      "row": 19,
+      "id": "FCS_COP_EXT.3.1",
+      "class": "FCS",
+      "class_fa": "رمزنگاری",
+      "class_en": "Functional Cryptographic Key Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که برای کلیه کاربردهای رمزنگاری، شامل امضای دیجیتال، کد اعتبارسنجی پیام مبتنی بر درهم‌سازی، توابع استخراج کلید و تولید بیت تصادفی، فقط از توابع درهم‌ساز استاندارد استفاده ‌شود.",
+      "family": "FCS_COP"
+    },
+    {
+      "row": 20,
+      "id": "FCS_COP_EXT.3.2",
+      "class": "FCS",
+      "class_fa": "رمزنگاری",
+      "class_en": "Functional Cryptographic Key Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که رمزهای عبور با استفاده از یک تابع استخراج کلید مورد تأیید تولید و ذخیره می‌شوند.",
+      "family": "FCS_COP"
+    },
+    {
+      "row": 21,
+      "id": "FCS_RNG_EXT.1.1",
+      "class": "FCS",
+      "class_fa": "رمزنگاری",
+      "class_en": "Functional Cryptographic Key Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که تمامی اعداد و رشته‌های تصادفی که ماهیت غیرقابل حدس بودن دارند، با استفاده از یک مولد امن شبه-تصادفی رمزنگاری‌شده تولید شوند.",
+      "family": "FCS_RNG"
+    },
+    {
+      "row": 22,
+      "id": "FCS_COP_EXT.4.1",
+      "class": "FCS",
+      "class_fa": "رمزنگاری",
+      "class_en": "Functional Cryptographic Key Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که برای تولید کلید و امضای دیجیتال، فقط از الگوریتم‌های رمزنگاری مورد تأیید استفاده می‌شود.",
+      "family": "FCS_COP"
+    },
+    {
+      "row": 24,
+      "id": "FCS_CKM_EXT.1.1",
+      "class": "FCS",
+      "class_fa": "رمزنگاری",
+      "class_en": "Functional Cryptographic Key Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که تمامی عملیات رمزنگاری در یک ماژول امنیتی ایزوله انجام می‌شود.",
+      "family": "FCS_CKM"
+    },
+    {
+      "row": 25,
+      "id": "FCS_CKM_EXT.1.2",
+      "class": "FCS",
+      "class_fa": "رمزنگاری",
+      "class_en": "Functional Cryptographic Key Management",
+      "title": "",
+      "description": "محصول باید اطمینان دهد که داده‌های حساس در برنامه کاربردی دارای تاریخ انقضا بوده و به‌صورت دوره‌ای تعویض می‌شوند.",
+      "family": "FCS_CKM"
+    },
+    {
+      "row": 26,
+      "id": "FCS_CKM_EXT.1.3",
+      "class": "FCS",
+      "class_fa": "رمزنگاری",
+      "class_en": "Functional Cryptographic Key Management",
+      "title": "",
+      "description": "عملیات امحای کلیدهای رمزنگاری باید از طریق امن صورت پذیرد.",
+      "family": "FCS_CKM"
+    },
+    {
+      "row": 27,
+      "id": "FCS_CKM_EXT.1.4",
+      "class": "FCS",
+      "class_fa": "رمزنگاری",
+      "class_en": "Functional Cryptographic Key Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که از یک راهکار مدیریت داده‌های حساس، برای ایجاد، ذخیره، پردازش، کنترل دسترسی و حذف ایمن داده‌های حساس در سمت سرور استفاده شود.",
+      "family": "FCS_CKM"
+    },
+    {
+      "row": 28,
+      "id": "FIA_UAU_EXT.1.1",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید حداقل طول مشخصی را برای رمزهای عبور تعیین شده توسط کاربر اعمال کند.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 29,
+      "id": "FIA_UAU_EXT.1.2",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید امکان تغییر رمز عبور، توسط خود کاربر را مهیا سازد.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 30,
+      "id": "FIA_UAU_EXT.1.3",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید هنگام تغییر رمز عبور، تأیید رمز عبور فعلی را الزامی‌کند.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 31,
+      "id": "FIA_UAU_EXT.1.4",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید رمزهای عبور ارسالی را با لیستی از رمزهای عبور ضعیف و رایج مقایسه کند.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 32,
+      "id": "FIA_UAU_EXT.1.5",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول نباید کاربران را مجبور به رعایت قوانین پیچیدگی خاص در انتخاب رمز عبور کند.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 33,
+      "id": "FIA_UAU_EXT.1.6",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید از فیلد ورودی مناسب برای پوشاندن رمز عبور در حال تایپ استفاده کند.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 34,
+      "id": "FIA_UAU_EXT.1.7",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید به کاربران اجازه دهد از ابزارهای کمکی مدیریت رمز عبور استفاده کنند.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 35,
+      "id": "FIA_UAU_EXT.1.8",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید رمز عبور کاربر را دقیقاً همانطور که دریافت شده، بدون هیچ‌گونه تغییری، تأیید کند.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 36,
+      "id": "FIA_UAU_EXT.1.9",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید امکان انتخاب رمزهای عبور طولانی را برای کاربر مهیا سازد.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 37,
+      "id": "FIA_UAU_EXT.1.10",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول نباید کاربران را ملزم به تغییر دوره‌ای و اجباری رمز عبور کند.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 38,
+      "id": "FIA_UAU_EXT.1.11",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید از ایجاد رمزهای عبور قابل حدس که شامل کلمات مرتبط با محتوای برنامه‌ی کاربردی هستند، جلوگیری کند.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 39,
+      "id": "FIA_UAU_EXT.1.12",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید رمزهای عبور ارسالی را در برابر مجموعه‌ای از رمزهای عبور فاش شده بررسی کند.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 40,
+      "id": "FIA_UAU_EXT.2.1",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید کنترل‌های امنیتی مناسبی را پیاده‌سازی نماید تا از استفاده غیرمجاز یا تلاش‌های مکرر و خودکار برای دسترسی به حساب‌های کاربری جلوگیری شود.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 41,
+      "id": "FIA_UAU_EXT.2.2",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول نباید شامل حساب‌های کاربری پیش‌فرض فعال باشد.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 42,
+      "id": "FIA_UAU_EXT.2.3",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید برای دسترسی به برنامه کاربردی، از سازوکار احراز هویت چندعاملی یا ترکیبی از تک‌عاملیها استفاده کند.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 43,
+      "id": "FIA_UAU_EXT.2.4",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید تضمین کند که در صورت وجود چندین مسیر احراز هویت، هیچ مسیر ثبت نشده‌ای وجود نداشته باشد.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 44,
+      "id": "FIA_UAU_EXT.2.5",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید سازوکاری برای اطلاع‌رسانی به کاربران در مورد تلاش‌های مشکوک برای احراز هویت (اعم از موفق یا ناموفق) داشته باشد.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 45,
+      "id": "FIA_UAU_EXT.2.6",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید از استفاده از ایمیل به عنوان یک عامل احراز هویت اجتناب کند.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 46,
+      "id": "FIA_UAU_EXT.2.7",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید تضمین کند که یک مهاجم نمی‌تواند از طریق پاسخ‌های سیستم در فرآیندهای احراز هویت وجود یا عدم وجود یک حساب کاربری را استنتاج کند.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 47,
+      "id": "FIA_UID_EXT.1.1",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "رمزهای اولیه تولیدی محصول باید به صورت تصادفی و امن ایجاد شده، تاریخ انقضای کوتاه داشته باشند و کاربر را مجبور به تغییر آن‌ها پس از اولین استفاده کنند.",
+      "family": "FIA_UID"
+    },
+    {
+      "row": 48,
+      "id": "FIA_UID_EXT.1.2",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول نباید تحت هیچ شرایطی از راهنماهای رمز عبور یا سازوکار‌های احراز هویت مبتنی بر دانش، استفاده کند.",
+      "family": "FIA_UID"
+    },
+    {
+      "row": 49,
+      "id": "FIA_UID_EXT.1.3",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید تضمین کند که فرآیند بازنشانی رمز عبور به هیچ وجه سازوکار‌های احراز هویت چندعاملی فعال‌شده برای حساب کاربری را دور نمی‌زند.",
+      "family": "FIA_UID"
+    },
+    {
+      "row": 50,
+      "id": "FIA_UID_EXT.1.4",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید تضمین کند که فرآیند بازیابی احراز هویت چندعاملی به اندازه ثبت‌نام اولیه امن باشد و همان میزان اثبات هویت لازم را داشته باشد.",
+      "family": "FIA_UID"
+    },
+    {
+      "row": 51,
+      "id": "FIA_UID_EXT.1.5",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید با ارسال اعلان‌ها و یادآورهای به‌موقع، کاربران را از انقضای سازوکار‌های احراز هویت (مانند گواهی‌نامه‌ها) مطلع کند تا قبل از اتمام اعتبار، آن را تمدید کنند.",
+      "family": "FIA_UID"
+    },
+    {
+      "row": 52,
+      "id": "FIA_UID_EXT.1.6",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "مدیر سیستم باید بتواند فرآیند بازنشانی رمز عبور کاربر را آغاز کند، اما نباید قادر به مشاهده یا تعیین رمز عبور جدید او باشد.",
+      "family": "FIA_UID"
+    },
+    {
+      "row": 53,
+      "id": "FIA_UAU_EXT.3.1",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید تضمین کند که همه کدهای احراز هویت تنها یک‌بار قابل استفاده بوده و پس از مصرف یا پایان اعتبار فوراً باطل شوند.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 54,
+      "id": "FIA_UAU_EXT.3.2",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "کدهای جستجویی با آنتروپی کمتر از ۱۱۲ بیت باید با الگوریتم امن ذخیره‌سازی رمزعبور و مقدار تصادفی یکتا حداقل ۳۲ بیتی درهم‌سازی شوند و برای آنتروپی ۱۱۲ بیت یا بیشتر، درهم‌سازی استاندارد کافی است.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 55,
+      "id": "FIA_UAU_EXT.3.3",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "کدهای احراز هویت باید با «مولد امن شبه-تصادفی رمزنگاری‌شده» تولید شوند تا قابل پیش‌بینی نباشند.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 56,
+      "id": "FIA_UAU_EXT.3.4",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "کدهای احراز هویت تولید شده توسط محصول، باید دارای حداقل ۲۰ بیت آنتروپی باشند.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 57,
+      "id": "FIA_UAU_EXT.3.5",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید طول عمر مشخص برای درخواست‌ کدها یا توکن‌های احراز هویت خارج از محدوده و همچنین «کدهای یک‌بارمصرف زمان‌دار» در نظر بگیرد.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 58,
+      "id": "FIA_UAU_EXT.3.6",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید تضمین کند که هر عامل احراز هویت (از جمله دستگاه‌های فیزیکی) در صورت سرقت یا هر نوع از دست رفتن، قابلیت ابطال فوری داشته باشد.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 59,
+      "id": "FIA_UAU_EXT.3.7",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید تضمین کند که سازوکار‌های احراز هویت بیومتریک تنها به‌عنوان عامل دوم مورد استفاده قرار می‌گیرند.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 60,
+      "id": "FIA_UAU_EXT.3.8",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید از کدهای یک‌بارمصرف زمان‌دار که تنها بر اساس منبع زمان معتبر و قابل اعتماد بررسی می‌شوند، استفاده نماید.",
+      "family": "FIA_UAU"
+    },
+    {
+      "row": 61,
+      "id": "FIA_AUX_EXT.1.1",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید تضمین کند که احراز هویت از طریق تماس تلفنی یا پیامک تنها پس از اعتبارسنجی شماره تلفن کاربر و همراه با ارائه روش‌های قوی‌تر انجام شود.",
+      "family": "FIA_AUX"
+    },
+    {
+      "row": 62,
+      "id": "FIA_AUX_EXT.1.2",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل نماید که سازوکارهای احراز هویت خارج از محدوده، به‌گونه‌ای طراحی و پیاده‌سازی شده‌اند که در برابر تلاش‌های مکرر و غیرمجاز برای حدس اطلاعات احراز هویت مقاوم باشند.",
+      "family": "FIA_AUX"
+    },
+    {
+      "row": 63,
+      "id": "FIA_AUX_EXT.1.3",
+      "class": "FIA",
+      "class_fa": "شناسایی و احراز هویت",
+      "class_en": "Functional User Identification and Authentication",
+      "title": "",
+      "description": "محصول باید ایمن‌سازی احراز هویت چندعاملی مبتنی بر «اعلان» را با استفاده از محدودسازی نرخ پیاده‌سازی نماید.",
+      "family": "FIA_AUX"
+    },
+    {
+      "row": 64,
+      "id": "FDP_ACC_EXT.1.1",
+      "class": "FDP",
+      "class_fa": "محافظت از داده‏ی کاربری",
+      "class_en": "Functional User Data Protection",
+      "title": "",
+      "description": "محصول باید داده‌های حساس را فقط در بدنه پیام HTTP یا فیلدهای سرآیند به سرور ارسال نماید.",
+      "family": "FDP_ACC"
+    },
+    {
+      "row": 65,
+      "id": "FDP_ACC_EXT.1.2",
+      "class": "FDP",
+      "class_fa": "محافظت از داده‏ی کاربری",
+      "class_en": "Functional User Data Protection",
+      "title": "",
+      "description": "محصول باید از ذخیره‌سازی داده‌های حساس بعد از اتمام پردازش جلوگیری نماید.",
+      "family": "FDP_ACC"
+    },
+    {
+      "row": 66,
+      "id": "FDP_ACC_EXT.1.3",
+      "class": "FDP",
+      "class_fa": "محافظت از داده‏ی کاربری",
+      "class_en": "Functional User Data Protection",
+      "title": "",
+      "description": "محصول باید از ارسال داده‌های حساس به طرف‌های ثالث غیرقابل اعتماد جلوگیری نماید.",
+      "family": "FDP_ACC"
+    },
+    {
+      "row": 67,
+      "id": "FDP_ACC_EXT.1.4",
+      "class": "FDP",
+      "class_fa": "محافظت از داده‏ی کاربری",
+      "class_en": "Functional User Data Protection",
+      "title": "",
+      "description": "محصول باید از ذخیره‌سازی محتوای حساس و پویا توسط سازوکار‌های حافظه موقت جلوگیری نماید.",
+      "family": "FDP_ACC"
+    },
+    {
+      "row": 68,
+      "id": "FDP_ACC_EXT.1.5",
+      "class": "FDP",
+      "class_fa": "محافظت از داده‏ی کاربری",
+      "class_en": "Functional User Data Protection",
+      "title": "",
+      "description": "محصول باید از بازگرداندن داده‌های حساس بیش از حد نیاز جلوگیری کرده و در صورت لزوم، آن‌ها را بپوشاند.",
+      "family": "FDP_ACC"
+    },
+    {
+      "row": 69,
+      "id": "FDP_ACC_EXT.1.7",
+      "class": "FDP",
+      "class_fa": "محافظت از داده‏ی کاربری",
+      "class_en": "Functional User Data Protection",
+      "title": "",
+      "description": "محصول باید فراداده‌های حساس را از فایل‌های بارگذاری‌شده توسط کاربر حذف نماید.",
+      "family": "FDP_ACC"
+    },
+    {
+      "row": 70,
+      "id": "FDP_ACC_EXT.2.1",
+      "class": "FDP",
+      "class_fa": "محافظت از داده‏ی کاربری",
+      "class_en": "Functional User Data Protection",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که دسترسی در سطح عملکرد فقط محدود به کاربران دارای مجوز صریح است.",
+      "family": "FDP_ACC"
+    },
+    {
+      "row": 71,
+      "id": "FDP_ACC_EXT.2.2",
+      "class": "FDP",
+      "class_fa": "محافظت از داده‏ی کاربری",
+      "class_en": "Functional User Data Protection",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که دسترسی به داده‌های خاص فقط محدود به کاربران دارای مجوز صریح است.",
+      "family": "FDP_ACC"
+    },
+    {
+      "row": 72,
+      "id": "FDP_ACC_EXT.2.3",
+      "class": "FDP",
+      "class_fa": "محافظت از داده‏ی کاربری",
+      "class_en": "Functional User Data Protection",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که دسترسی به فیلدهای داده‌ فقط محدود به کاربران دارای مجوز صریح است.",
+      "family": "FDP_ACC"
+    },
+    {
+      "row": 73,
+      "id": "FDP_ACC_EXT.2.4",
+      "class": "FDP",
+      "class_fa": "محافظت از داده‏ی کاربری",
+      "class_en": "Functional User Data Protection",
+      "title": "",
+      "description": "محصول باید کنترل‌های امنیتی تطبیقی را بر اساس ویژگی‌های محیطی و محتوایی کاربر پیاده‌سازی کند.",
+      "family": "FDP_ACC"
+    },
+    {
+      "row": 74,
+      "id": "FDP_ACC_EXT.3.1",
+      "class": "FDP",
+      "class_fa": "محافظت از داده‏ی کاربری",
+      "class_en": "Functional User Data Protection",
+      "title": "",
+      "description": "محصول باید قوانین کنترل دسترسی را به طور کامل در سمت سرور اعمال کند.",
+      "family": "FDP_ACC"
+    },
+    {
+      "row": 75,
+      "id": "FDP_ACC_EXT.3.2",
+      "class": "FDP",
+      "class_fa": "محافظت از داده‏ی کاربری",
+      "class_en": "Functional User Data Protection",
+      "title": "",
+      "description": "محصول باید تغییرات مؤثر بر مجوزهای دسترسی را به صورت آنی اعمال نماید.",
+      "family": "FDP_ACC"
+    },
+    {
+      "row": 76,
+      "id": "FDP_ACC_EXT.3.3",
+      "class": "FDP",
+      "class_fa": "محافظت از داده‏ی کاربری",
+      "class_en": "Functional User Data Protection",
+      "title": "",
+      "description": "محصول باید تصمیمات دسترسی را بر اساس هویت و مجوزهای کاربر اصلی اتخاذ کند.",
+      "family": "FDP_ACC"
+    },
+    {
+      "row": 77,
+      "id": "FDP_ACC_EXT.3.4",
+      "class": "FDP",
+      "class_fa": "محافظت از داده‏ی کاربری",
+      "class_en": "Functional User Data Protection",
+      "title": "",
+      "description": "محصول باید از کنترل‌های امنیتی تطبیقی و چندلایه‌ای برای دسترسی به رابط‌های مدیریتی استفاده کند.",
+      "family": "FDP_ACC"
+    },
+    {
+      "row": 78,
+      "id": "FDP_RIP_EXT.1.1",
+      "class": "FDP",
+      "class_fa": "محافظت از داده‏ی کاربری",
+      "class_en": "Functional User Data Protection",
+      "title": "",
+      "description": "محصول باید پس از خاتمه‌ی نشست کاربر، تمام داده‌های حساس و احرازهویت‌شده را از حافظه سمت کاربر پاک‌سازی نماید.",
+      "family": "FDP_RIP"
+    },
+    {
+      "row": 79,
+      "id": "FDP_RIP_EXT.1.2",
+      "class": "FDP",
+      "class_fa": "محافظت از داده‏ی کاربری",
+      "class_en": "Functional User Data Protection",
+      "title": "",
+      "description": "محصول باید از ذخیره‌ داده‌های حساس در مرورگر از طریق تنظیم سرآیندهای مربوط به ذخیره‌سازی در حافظه نهان جلوگیری نماید.",
+      "family": "FDP_RIP"
+    },
+    {
+      "row": 80,
+      "id": "FDP_RIP_EXT.1.3",
+      "class": "FDP",
+      "class_fa": "محافظت از داده‏ی کاربری",
+      "class_en": "Functional User Data Protection",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که در پاسخ درخواست، فقط مجموعه‌ای از فیلدهای ضروری و مجاز به کاربر بازگردانده شوند.",
+      "family": "FDP_RIP"
+    },
+    {
+      "row": 81,
+      "id": "FPT_FLS_EXT.1.1",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که در هنگام وقوع خطاهای غیرمنتظره، تنها پیام عمومی و غیر‌افشاگر به کاربر بازگردانده ‌شود.",
+      "family": "FPT_FLS"
+    },
+    {
+      "row": 82,
+      "id": "FPT_FLS_EXT.1.2",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که در هنگام بروز شکست در دسترسی به منابع خارجی، عملکرد محصول به‌صورت امن و پایدار ادامه یابد.",
+      "family": "FPT_FLS"
+    },
+    {
+      "row": 83,
+      "id": "FPT_FLS_EXT.1.3",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که در صورت بروز هرگونه استثناء یا خطا، سامانه به‌صورت امن و کنترل‌شده متوقف شود و هرگز وارد وضعیت «باز-شکست» نشود.",
+      "family": "FPT_FLS"
+    },
+    {
+      "row": 84,
+      "id": "FPT_FLS_EXT.1.4",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که از یک سازوکار متمرکز مدیریت خطا استفاده می‌کند تا تمامی استثناء‌های مدیریت‌نشده را دریافت کرده و مانع از توقف کامل اجرای برنامه گردد.",
+      "family": "FPT_FLS"
+    },
+    {
+      "row": 85,
+      "id": "FPT_ITT_EXT.1.1",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که ورودی‌های کاربران بر اساس الزامات کسب‌وکاری و عملکردی از پیش تعریف‌شده اعتبارسنجی شده و تنها مقادیر مجاز، الگوها یا محدوده‌های تعریف‌شده در فهرست مجاز پذیرفته شوند.",
+      "family": "FPT_ITT"
+    },
+    {
+      "row": 86,
+      "id": "FPT_ITT_EXT.1.2",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که اعتبارسنجی ورودی‌ها در لایه سرویس مورد اعتماد، به‌صورت متمرکز و اجباری اجرا می‌شود.",
+      "family": "FPT_ITT"
+    },
+    {
+      "row": 87,
+      "id": "FPT_ITT_EXT.1.3",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که ترکیب داده‌های مرتبط در منطق کسب‌و‌کار، تنها در صورتی پذیرفته می‌شود که با قواعد و محدودیت‌های از پیش تعریف‌شده منطبق باشد.",
+      "family": "FPT_ITT"
+    },
+    {
+      "row": 88,
+      "id": "FPT_ITT_EXT.1.4",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که منطق کسب‌وکار تنها برای همان کاربر و به‌ترتیب مراحل مورد انتظار اجرا می‌شود، به‌گونه‌ای که هیچ مرحله‌ای از فرآیند قابل پرش یا دور زدن نباشد.",
+      "family": "FPT_ITT"
+    },
+    {
+      "row": 89,
+      "id": "FPT_ITT_EXT.1.5",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که تراکنش‌ها در سطح منطق کسب‌وکار به‌گونه‌ای استفاده می‌شوند که هر عملیات یا به‌طور کامل با موفقیت اجرا شود یا در صورت بروز خطا، به وضعیت صحیح قبلی بازگردانده شود.",
+      "family": "FPT_ITT"
+    },
+    {
+      "row": 90,
+      "id": "FPT_ITT_EXT.1.6",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که سازوکار‌های قفل‌گذاری در سطح منطق کسب‌وکار به‌گونه‌ درست پیاده‌سازی و اعمال می‌شوند.",
+      "family": "FPT_ITT"
+    },
+    {
+      "row": 91,
+      "id": "FPT_ITT_EXT.1.7",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که جریان‌های منطق کسب‌وکار حساس، تنها در صورتی اجرا شوند که توسط چند کاربر یا نقش مستقل تأیید شده باشند.",
+      "family": "FPT_ITT"
+    },
+    {
+      "row": 92,
+      "id": "FPT_ITT_EXT.2.1",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که کنترل‌های مقابله با خودکارسازی برای جلوگیری از فراخوانی بیش‌ازحد کارکردهای برنامه فعال هستند.",
+      "family": "FPT_ITT"
+    },
+    {
+      "row": 93,
+      "id": "FPT_ITT_EXT.2.2",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که گردش‌های منطق کسب‌وکار بر اساس زمان‌بندی معقول اجرا می‌شوند.",
+      "family": "FPT_ITT"
+    },
+    {
+      "row": 94,
+      "id": "FPT_ITT_EXT.3.1",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که ورودی تنها یک‌بار به «فرم استاندارد» کدگشایی و این عملیات، پیش از هرگونه اعتبارسنجی یا پاک‌سازی انجام می‌شود.",
+      "family": "FPT_ITT"
+    },
+    {
+      "row": 95,
+      "id": "FPT_ITT_EXT.3.2",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که «کدگذاری خروجی» به‌عنوان آخرین مرحله پیش از استفاده داده‌ها توسط مفسر مربوطه انجام می‌شود.",
+      "family": "FPT_ITT"
+    },
+    {
+      "row": 96,
+      "id": "FPT_ITT_EXT.3.3",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که تمام ورودی‌های HTML غیرقابل اعتماد، با استفاده از یک کتابخانه شناخته‌شده به‌درستی پاک‌سازی شود.",
+      "family": "FPT_ITT"
+    },
+    {
+      "row": 97,
+      "id": "FPT_ITT_EXT.4.1",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که تمامی عملیات پردازشی مرتبط با حافظه، رشته‌ها، اشاره‌گرها و آزادسازی منابع نرم‌افزاری، با استفاده از سازوکارهای امن و کنترل‌شده انجام شود.",
+      "family": "FPT_ITT"
+    },
+    {
+      "row": 98,
+      "id": "FPT_ITT_EXT.5.1",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که خروجی، متناسب با محتوای موردنیاز کدگذاری می‌شود و ساختار پیام تغییر نمیکند.",
+      "family": "FPT_ITT"
+    },
+    {
+      "row": 99,
+      "id": "FPT_ITT_EXT.5.2",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که تمامی مفسرها، سازوکارهای تجزیه و فرآیندهای سریال‌سازی و بازسریال‌سازی داده‌ها به‌صورت محدودکننده و کنترل شده، پیکربندی شده‌اند.",
+      "family": "FPT_ITT"
+    },
+    {
+      "row": 100,
+      "id": "FPT_ITT_EXT.5.3",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند در کلیه سازوکارهای دریافت داده فقط فیلدهای مجاز هر کنترل کننده و اقدام را می‌پذیرد.",
+      "family": "FPT_ITT"
+    },
+    {
+      "row": 101,
+      "id": "FPT_SEP_EXT.1.1",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که تمامی اشیاء، فایل‌ها و داده‌های درون‌حافظه‌ای که در محیط‌های چندسرنخی توسط بیش از یک سرنخ اجرا به‌صورت هم‌زمان مورد دسترسی یا استفاده قرار می‌گیرند، با بهره‌گیری از سازوکارهای ایمن هم‌زمانی مانند قفل‌ها و Semaphoreها به‌درستی مدیریت می‌شوند.",
+      "family": "FPT_SEP"
+    },
+    {
+      "row": 102,
+      "id": "FPT_SEP_EXT.1.2",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که تمامی عملیات مرتبط با بررسی وضعیت منابع و اجرای عملیاتی، به صورت یک عملیات واحد انجام شوند.",
+      "family": "FPT_SEP"
+    },
+    {
+      "row": 103,
+      "id": "FPT_RVM_EXT.1.1",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که فقط فایل‌ با اندازه‌ای را می‌پذیرد که قادر به پردازش آن‌ها باشد و سبب اختلال عملکرد و یا منع سرویس نشود.",
+      "family": "FPT_RVM"
+    },
+    {
+      "row": 104,
+      "id": "FPT_RVM_EXT.1.2",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید پس از بررسی پسوند فایل با لیست مجاز، محتوای فایل را با نوع اعلام‌شده مطابقت دهد و با روش‌هایی مانند بررسی بایت‌های جادویی و اعتبارسنجی تخصصی، صحت آن را تأیید کند.",
+      "family": "FPT_RVM"
+    },
+    {
+      "row": 105,
+      "id": "FPT_RVM_EXT.1.3",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که فایل‌های فشرده را قبل از هرگونه تلاش برای خارج کردن از حالت فشرده، به‌صورت امن بررسی می‌کند.",
+      "family": "FPT_RVM"
+    },
+    {
+      "row": 106,
+      "id": "FPT_RVM_EXT.1.4",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که به طور پیش‌فرض، اجازه بارگذاری فایل‌های فشرده حاوی لینک‌های نمادین را نمی‌دهد.",
+      "family": "FPT_RVM"
+    },
+    {
+      "row": 107,
+      "id": "FPT_RVM_EXT.1.5",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که ابعاد تصاویر بارگذاری شده را قبل از هرگونه پردازش، به صورت امن بررسی ‌کند.",
+      "family": "FPT_RVM"
+    },
+    {
+      "row": 108,
+      "id": "FPT_RVM_EXT.2.1",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که فایل‌های بارگذاری شده از منابع نامعتبر، هرگز به عنوان کد سمت سرور تفسیر و اجرا نمی‌شوند.",
+      "family": "FPT_RVM"
+    },
+    {
+      "row": 109,
+      "id": "FPT_RVM_EXT.2.2",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که مسیر و نام فایل‌ها را صرفاً بر اساس مقادیر داخلی و کنترل‌شده سامانه ایجاد نماید و از استفاده مستقیم یا غیرمستقیم از ورودی کاربر برای تعیین مسیر فایل جلوگیری کند.",
+      "family": "FPT_RVM"
+    },
+    {
+      "row": 110,
+      "id": "FPT_RVM_EXT.2.3",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که در هنگام پردازش فایل‌های سمت سرور، اطلاعات مسیر فایل ارائه شده توسط کاربر نادیده گرفته می‌شود.",
+      "family": "FPT_RVM"
+    },
+    {
+      "row": 111,
+      "id": "FPT_RVM_EXT.3.1",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که نام فایل‌های ارائه‌شده به کاربر در پاسخ‌های سرور، صرفاً به‌صورت کنترل شده، مستقل از ورودی کاربر و از طریق اعتبارسنجی، پاک‌سازی و کدگذاری مناسب، با استفاده از سرآیند Content-Disposition مدیریت می‌شوند.",
+      "family": "FPT_RVM"
+    },
+    {
+      "row": 112,
+      "id": "FPT_RVM_EXT.3.2",
+      "class": "FPT",
+      "class_fa": "محافظت از کارکردهای امنیتی",
+      "class_en": "Protection of the TSF",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که فایل‌های دریافت شده از منابع نامعتبر، توسط پویشگرهای آنتی‌ویروس بررسی می‌شوند تا از ارائه محتوای مخرب شناخته‌شده جلوگیری شود.",
+      "family": "FPT_RVM"
+    },
+    {
+      "row": 113,
+      "id": "FMT_CFG_EXT.1.1",
+      "class": "FMT",
+      "class_fa": "مدیریت کارکرد امنیتی",
+      "class_en": "Functional Security Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که تمامی ارتباطات بین مؤلفه‌های سمت سرور از سازوکار استاندارد و کنترل‌شده برای نشست کاربر استفاده می‌کنند.",
+      "family": "FMT_CFG"
+    },
+    {
+      "row": 114,
+      "id": "FMT_CFG_EXT.2.1",
+      "class": "FMT",
+      "class_fa": "مدیریت کارکرد امنیتی",
+      "class_en": "Functional Security Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که هنگام استقرار، هیچ فراداده و پوشه مربوط به سامانه‌های کنترل نسخه در محیط اجرایی وجود ندارد.",
+      "family": "FMT_CFG"
+    },
+    {
+      "row": 115,
+      "id": "FMT_CFG_EXT.2.2",
+      "class": "FMT",
+      "class_fa": "مدیریت کارکرد امنیتی",
+      "class_en": "Functional Security Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که تمامی حالت‌های اشکال‌زدایی در محیط‌های عملیاتی به‌طور کامل غیرفعال شده‌اند.",
+      "family": "FMT_CFG"
+    },
+    {
+      "row": 116,
+      "id": "FMT_CFG_EXT.2.3",
+      "class": "FMT",
+      "class_fa": "مدیریت کارکرد امنیتی",
+      "class_en": "Functional Security Management",
+      "title": "",
+      "description": "محصول باید اطمینان دهد که قابلیت نمایش «فهرست پوشه‌ها» در وب سرور به صورت پیشفرض غیرفعال است.",
+      "family": "FMT_CFG"
+    },
+    {
+      "row": 117,
+      "id": "FMT_CFG_EXT.2.4",
+      "class": "FMT",
+      "class_fa": "مدیریت کارکرد امنیتی",
+      "class_en": "Functional Security Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که استفاده از متد HTTP TRACE در تمام محیط‌های عملیاتی غیرفعال شده است.",
+      "family": "FMT_CFG"
+    },
+    {
+      "row": 118,
+      "id": "FMT_CFG_EXT.2.5",
+      "class": "FMT",
+      "class_fa": "مدیریت کارکرد امنیتی",
+      "class_en": "Functional Security Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که برنامه هیچ‌گونه اطلاعات دقیق نسخه از مؤلفه‌های سمت سرور را در محیط عملیاتی افشا نمی‌کند.",
+      "family": "FMT_CFG"
+    },
+    {
+      "row": 119,
+      "id": "FMT_CFG_EXT.2.6",
+      "class": "FMT",
+      "class_fa": "مدیریت کارکرد امنیتی",
+      "class_en": "Functional Security Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که لایه وب فقط فایل‌هایی با پسوندهای مشخص و مجاز را ارائه می‌دهد تا از افشای ناخواسته اطلاعات، فایل‌های پیکربندی و کد منبع جلوگیری شود.",
+      "family": "FMT_CFG"
+    },
+    {
+      "row": 120,
+      "id": "FMT_CFG_EXT.3.1",
+      "class": "FMT",
+      "class_fa": "مدیریت کارکرد امنیتی",
+      "class_en": "Functional Security Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که مرورگرها قادر نباشند محتوای HTTP را در «محتوای نادرست» اجرا کنند.",
+      "family": "FMT_CFG"
+    },
+    {
+      "row": 121,
+      "id": "FMT_CFG_EXT.3.2",
+      "class": "FMT",
+      "class_fa": "مدیریت کارکرد امنیتی",
+      "class_en": "Functional Security Management",
+      "title": "",
+      "description": "محصول باید اطمینان دهد که محتوای متنی از طریق توابع امن پردازش داده شود تا از اجرای ناخواسته HTML یا JavaScript جلوگیری شود.",
+      "family": "FMT_CFG"
+    },
+    {
+      "row": 122,
+      "id": "FMT_CFG_EXT.4.1",
+      "class": "FMT",
+      "class_fa": "مدیریت کارکرد امنیتی",
+      "class_en": "Functional Security Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که تمامی کوکی‌های مورد استفاده در برنامه به‌صورت امن پیکربندی شده‌اند.",
+      "family": "FMT_CFG"
+    },
+    {
+      "row": 123,
+      "id": "FMT_CFG_EXT.5.1",
+      "class": "FMT",
+      "class_fa": "مدیریت کارکرد امنیتی",
+      "class_en": "Functional Security Management",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که تمامی پاسخ‌های HTTP شامل مجموعه‌ی کامل سرآیندهای امنیتی اجباری می‌باشند.",
+      "family": "FMT_CFG"
+    },
+    {
+      "row": 124,
+      "id": "FTA_TAH_EXT.1.1",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول بايد قابلیت نمایش آخرين تلاش موفق براي ايجاد نشست را داشته باشد.",
+      "family": "FTA_TAH"
+    },
+    {
+      "row": 125,
+      "id": "FTA_TSE_EXT.1.1",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول باید تمام اعتبارسنجی‌های توکن نشست را با استفاده از یک سرویس سمت سرور و قابل اعتماد انجام دهد.",
+      "family": "FTA_TSE"
+    },
+    {
+      "row": 126,
+      "id": "FTA_TSE_EXT.1.2",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول باید برای مدیریت نشست از توکن‌های پویا استفاده کند و از به‌کارگیری کلیدهای APIثابت خودداری شود.",
+      "family": "FTA_TSE"
+    },
+    {
+      "row": 127,
+      "id": "FTA_TSE_EXT.1.3",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول باید توکن‌های ارجاعی را به‌صورت امن تولید نماید.",
+      "family": "FTA_TSE"
+    },
+    {
+      "row": 128,
+      "id": "FTA_TSE_EXT.1.4",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول باید پس از هر بار احراز هویت کاربر، یک توکن نشست جدید ایجاد و توکن قبلی را باطل کند.",
+      "family": "FTA_TSE"
+    },
+    {
+      "row": 129,
+      "id": "FTA_TSE_EXT.2.1",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول باید در صورت عدم فعالیت کاربر طی مدت‌زمان مشخص، نشست کاربری را به‌صورت خودکار منقضی نماید.",
+      "family": "FTA_TSE"
+    },
+    {
+      "row": 130,
+      "id": "FTA_TSE_EXT.2.2",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول باید یک زمان انقضای مطلق برای نشست‌ها تعریف کند که صرف‌نظر از فعالیت کاربر، پس از اتمام آن، کاربر را ملزم به احراز هویت مجدد نماید.",
+      "family": "FTA_TSE"
+    },
+    {
+      "row": 131,
+      "id": "FTA_TSE_EXT.3.1",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول باید پس از خاتمه نشست، استفاده مجدد از آن توکن را غیرممکن سازد و آن را در سمت سرور به طور کامل باطل کند.",
+      "family": "FTA_TSE"
+    },
+    {
+      "row": 132,
+      "id": "FTA_TSE_EXT.3.2",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول باید هنگام غیرفعال یا حذف شدن یک حساب کاربری، تمام نشست‌های فعال آن کاربر را خاتمه دهد.",
+      "family": "FTA_TSE"
+    },
+    {
+      "row": 133,
+      "id": "FTA_TSE_EXT.3.3",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول باید پس از تغییر یا حذف موفقیت‌آمیز هر عامل احراز هویت، تمام نشست‌های فعال دیگر کاربر را خاتمه دهد.",
+      "family": "FTA_TSE"
+    },
+    {
+      "row": 134,
+      "id": "FTA_TSE_EXT.3.4",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول باید دسترسی آسان و قابل مشاهده به قابلیت خروج را برای تمام صفحاتی که نیاز به احراز هویت دارند، فراهم نماید.",
+      "family": "FTA_TSE"
+    },
+    {
+      "row": 135,
+      "id": "FTA_TSE_EXT.3.5",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول باید به مدیر سامانه امکان خاتمه دادن به نشست‌های فعال یک کاربر خاص یا تمام کاربران را بدهد.",
+      "family": "FTA_TSE"
+    },
+    {
+      "row": 136,
+      "id": "FTA_TSE_EXT.4.1",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول باید قبل از اعمال تغییرات بر روی مشخصه‌های حساب کاربری، مجددا کاربر را احراز هویت کند.",
+      "family": "FTA_TSE"
+    },
+    {
+      "row": 137,
+      "id": "FTA_TSE_EXT.4.2",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول باید قبل از انجام تراکنش‌ یا عملیات بسیار حساس، احراز هویت با حداقل یک عامل یا تأیید ثانویه را الزامی‌کند.",
+      "family": "FTA_TSE"
+    },
+    {
+      "row": 138,
+      "id": "FTA_TSE_EXT.5.1",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول باید پیش از پذیرش یا پردازش محتوای توکن‌های مستقل، صحت آن‌ها را از طریق اعتبارسنجی امضای دیجیتال یا کد اصالت‌سنجی پیام، بررسی نماید تا از هرگونه دست‌کاری، جعل یا تغییر غیرمجاز محتوا جلوگیری شود.",
+      "family": "FTA_TSE"
+    },
+    {
+      "row": 139,
+      "id": "FTA_TSE_EXT.5.2",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول باید تولید و اعتبارسنجی امضای توکن را تنها با الگوریتم‌های رمزنگاری موجود در فهرست مجاز انجام دهد.",
+      "family": "FTA_TSE"
+    },
+    {
+      "row": 140,
+      "id": "FTA_TSE_EXT.5.3",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول باید موارد کلیدی اعتبارسنجی توکن را فقط از منابع معتمد و از پیش پیکربندی شده دریافت کند و سرآیندهای منبع کلید مانند jku و jwk را نادیده بگیرد یا در برابر لیست مجاز اعتبارسنجی نماید.",
+      "family": "FTA_TSE"
+    },
+    {
+      "row": 141,
+      "id": "FTA_TSE_EXT.6.1",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که توکن و محتویات آن فقط در صورتی پذیرفته می‌شوند که زمان اعتبارسنجی در بازه زمانی معتبر تعریف شده در خود توکن قرار داشته باشد.",
+      "family": "FTA_TSE"
+    },
+    {
+      "row": 142,
+      "id": "FTA_TSE_EXT.6.2",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که توکن‌های دریافتی فقط در صورتی پذیرفته می‌شوند که برای استفاده در همان محصول و سرویس صادر شده باشند.",
+      "family": "FTA_TSE"
+    },
+    {
+      "row": 143,
+      "id": "FTA_TSE_EXT.6.3",
+      "class": "FTA",
+      "class_fa": "کنترل نشست و دسترسی کاربر",
+      "class_en": "TOE Access",
+      "title": "",
+      "description": "محصول به عنوان صادرکننده توکن باید برای هر توکن، مخاطب مشخص و محدودی را تعیین کرده و از جعل هویت مخاطب از طریق اعتبارسنجی درخواست‌های پویا جلوگیری نماید.",
+      "family": "FTA_TSE"
+    },
+    {
+      "row": 144,
+      "id": "FTP_DIT_EXT.1.1",
+      "class": "FTP",
+      "class_fa": "کانال ارتباطی امن",
+      "class_en": "Functional Trusted Path",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که ارتباطات رمزنگاری شده، تنها با استفاده از آخرین نسخه‌های توصیه شده پروتکل TLS انجام شده و نسخه جدیدتر به عنوان گزینه ترجیحی در نظر گرفته می‌شود.",
+      "family": "FTP_DIT"
+    },
+    {
+      "row": 145,
+      "id": "FTP_DIT_EXT.1.2",
+      "class": "FTP",
+      "class_fa": "کانال ارتباطی امن",
+      "class_en": "Functional Trusted Path",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که تنها الگوریتم‌های رمزنگاری امن فعال بوده و قوی‌ترین آن‌ها به عنوان گزینه ترجیحی تعیین شده‌اند.",
+      "family": "FTP_DIT"
+    },
+    {
+      "row": 146,
+      "id": "FTP_DIT_EXT.1.3",
+      "class": "FTP",
+      "class_fa": "کانال ارتباطی امن",
+      "class_en": "Functional Trusted Path",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که گواهی‌‌های کاربر در فرآیند احراز هویت متقابلTLS ، پیش از استفاده از هویت آن‌ها برای احراز هویت یا اعطای دسترسی، به طور کامل مورد اعتبارسنجی قرار می‌گیرند.",
+      "family": "FTP_DIT"
+    },
+    {
+      "row": 147,
+      "id": "FTP_DIT_EXT.1.4",
+      "class": "FTP",
+      "class_fa": "کانال ارتباطی امن",
+      "class_en": "Functional Trusted Path",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که از سازوکار‌های مناسب برای بررسی وضعیت ابطال یک گواهی‌نامه استفاده می‌نماید.",
+      "family": "FTP_DIT"
+    },
+    {
+      "row": 148,
+      "id": "FTP_DIT_EXT.1.5",
+      "class": "FTP",
+      "class_fa": "کانال ارتباطی امن",
+      "class_en": "Functional Trusted Path",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که قابلیت ECH در تنظیمات TLS برنامه فعال است.",
+      "family": "FTP_DIT"
+    },
+    {
+      "row": 149,
+      "id": "FTP_DIT_EXT.2.1",
+      "class": "FTP",
+      "class_fa": "کانال ارتباطی امن",
+      "class_en": "Functional Trusted Path",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که برای تمامی ارتباطات بین کاربر و سرویس‌های مبتنی بر HTTP که در معرض دسترسی خارجی قرار دارند، از TLS استفاده می‌شود.",
+      "family": "FTP_DIT"
+    },
+    {
+      "row": 150,
+      "id": "FTP_DIT_EXT.2.2",
+      "class": "FTP",
+      "class_fa": "کانال ارتباطی امن",
+      "class_en": "Functional Trusted Path",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که از گواهی‌نامه معتبر و مورد اعتماد عمومی استفاده می‌کند.",
+      "family": "FTP_DIT"
+    },
+    {
+      "row": 151,
+      "id": "FTP_DIT_EXT.3.1",
+      "class": "FTP",
+      "class_fa": "کانال ارتباطی امن",
+      "class_en": "Functional Trusted Path",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که برای تمامی ارتباطات ورودی و خروجی، به و از برنامه از یک پروتکل رمزنگاری شده مانند TLS استفاده می‌شود.",
+      "family": "FTP_DIT"
+    },
+    {
+      "row": 152,
+      "id": "FTP_DIT_EXT.3.2",
+      "class": "FTP",
+      "class_fa": "کانال ارتباطی امن",
+      "class_en": "Functional Trusted Path",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که به عنوان کاربر، قبل از برقراری ارتباط با سرور، گواهی‌‌نامه دریافت شده از سرور را به طور کامل اعتبارسنجی می‌کند.",
+      "family": "FTP_DIT"
+    },
+    {
+      "row": 153,
+      "id": "FTP_DIT_EXT.3.3",
+      "class": "FTP",
+      "class_fa": "کانال ارتباطی امن",
+      "class_en": "Functional Trusted Path",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که برای تمامی ارتباطات داخلی بین سرویس‌های مبتنی بر HTTP، از TLS استفاده می‌شود.",
+      "family": "FTP_DIT"
+    },
+    {
+      "row": 154,
+      "id": "FTP_DIT_EXT.3.4",
+      "class": "FTP",
+      "class_fa": "کانال ارتباطی امن",
+      "class_en": "Functional Trusted Path",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که ارتباطات TLS بین سرویس‌های داخلی از گواهی‌نامه‌های مورد اعتماد استفاده می‌کنند.",
+      "family": "FTP_DIT"
+    },
+    {
+      "row": 155,
+      "id": "FTP_DIT_EXT.3.5",
+      "class": "FTP",
+      "class_fa": "کانال ارتباطی امن",
+      "class_en": "Functional Trusted Path",
+      "title": "",
+      "description": "محصول باید اطمینان حاصل کند که سرویس‌هایی که در داخل یک سیستم با یکدیگر ارتباط برقرار می‌کنند (ارتباطات درون-سیستمی)، از احراز هویت قوی برای تأیید هویت هر دو طرف ارتباط استفاده می‌کند.",
+      "family": "FTP_DIT"
+    }
+  ]
+}

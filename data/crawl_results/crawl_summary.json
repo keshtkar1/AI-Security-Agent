@@ -1,0 +1,28 @@
+{
+    "total_applications": 1,
+    "total_configured_pages": 1,
+    "total_attempted_urls": 1,
+    "total_visited_pages": 1,
+    "total_unavailable_pages": 0,
+    "total_error_pages": 0,
+    "total_skipped_configured_pages": 0,
+    "total_observed_internal_links": 1,
+    "total_errors": 0,
+    "applications": [
+        {
+            "application": "survonex",
+            "application_name": "سروونکس",
+            "crawl_mode": "manual",
+            "crawl_strategy": "configured_pages_only",
+            "total_configured_pages": 1,
+            "total_enabled_pages": 1,
+            "total_attempted_urls": 1,
+            "total_visited_pages": 1,
+            "total_unavailable_pages": 0,
+            "total_error_pages": 0,
+            "total_skipped_configured_pages": 0,
+            "termination_reason": "configured_pages_completed",
+            "total_errors": 0
+        }
+    ]
+}

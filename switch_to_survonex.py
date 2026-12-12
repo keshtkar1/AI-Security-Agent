@@ -7,7 +7,7 @@ One-step migration of the project .env for the Survonex target.
 
 WHAT IT DOES
   - Backs up your current .env to .env.bak (overwrites any old backup).
-  - Removes the old target / login / selector keys (e.g. the SAKHA values).
+  - Removes the old target / login / selector keys (e.g. previous target values).
   - Writes the Survonex target / login / selector keys.
   - Leaves EVERYTHING ELSE untouched (AvalAI keys, ZAP config, Chrome path,
     APP_* server config, comments ...).

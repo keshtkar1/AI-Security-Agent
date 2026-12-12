@@ -578,11 +578,7 @@ class SecurityAnalysisService:
                         )
                     )
 
-            sanitized_path = re.sub(
-                r"(?i)(/ords/r/[^/?#]+/[^/?#]+/[^/?#]+/)\d{6,}(?=/|$)",
-                r"\1[MASKED]",
-                parsed.path
-            )
+            sanitized_path = parsed.path
 
             return urlunsplit((
                 parsed.scheme,

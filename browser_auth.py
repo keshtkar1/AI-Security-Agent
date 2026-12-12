@@ -3603,11 +3603,7 @@ def _sanitize_crawl_data(value, key=None):
             lambda match: match.group(1) + match.group(2) + "[MASKED]",
             value
         )
-        sanitized = re.sub(
-            r"(?i)(/ords/r/[^/?#]+/[^/?#]+/[^/?#]+/)\d{6,}(?=/|$)",
-            r"\1[MASKED]",
-            sanitized
-        )
+        sanitized = parsed.path
         sanitized = re.sub(
             r"https?://[^\s\"'<>]+",
             lambda match: mask_url(match.group(0)),

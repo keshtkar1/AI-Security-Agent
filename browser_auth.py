@@ -92,13 +92,6 @@ TARGET_BASE_URL = get_optional_env(
     ""
 ).rstrip("/")
 
-# Additional explicitly authorized origins, such as a separate API host.
-TARGET_ALLOWED_ORIGINS = [
-    item.strip().rstrip("/")
-    for item in os.getenv("TARGET_ALLOWED_ORIGINS", "").split(",")
-    if item.strip()
-]
-
 
 # ============================================================
 # ZAP Proxy Configuration
@@ -422,62 +415,39 @@ def is_url_in_application_scope(
 ):
 
     try:
+
         candidate = urlparse(candidate_url)
         base = urlparse(base_url)
+
         candidate_port = candidate.port
         base_port = base.port
+
     except ValueError:
+
         return False
 
     if (
-        candidate.scheme.lower() not in ("http", "https")
-        or not candidate.hostname
+        candidate.scheme.lower() != base.scheme.lower()
+        or candidate.hostname != base.hostname
+        or candidate_port != base_port
         or candidate.username is not None
         or candidate.password is not None
-        or "\\" in candidate.path
     ):
         return False
 
-    candidate_origin = (
-        candidate.scheme.lower(),
-        candidate.hostname.lower(),
-        candidate_port
-    )
-    base_origin = (
-        base.scheme.lower(),
-        (base.hostname or "").lower(),
-        base_port
-    )
-
-    allowed_origins = {base_origin}
-
-    for allowed_url in TARGET_ALLOWED_ORIGINS:
-        try:
-            allowed = urlparse(allowed_url)
-            allowed_port = allowed.port
-        except ValueError:
-            continue
-
-        allowed_origins.add((
-            allowed.scheme.lower(),
-            (allowed.hostname or "").lower(),
-            allowed_port
-        ))
-
-    if candidate_origin not in allowed_origins:
+    if "\\" in candidate.path:
         return False
 
-    # Keep the configured application path boundary on its primary origin.
-    # Explicitly allowed additional origins (for example, an API host) may
-    # use any path on that exact origin.
-    if candidate_origin == base_origin:
-        base_path = base.path.rstrip("/")
-        candidate_path = candidate.path.rstrip("/")
-        if (
-            candidate_path != base_path
-            and not candidate_path.startswith(base_path + "/")
-        ):
-            return False
+    base_path = base.path.rstrip("/")
+    candidate_path = candidate.path.rstrip("/")
+
+    if (
+        candidate_path != base_path
+        and not candidate_path.startswith(
+            base_path + "/"
+        )
+    ):
+        return False
 
     return True
 
@@ -1032,24 +1002,6 @@ def validate_configuration():
 
     target = urlparse(TARGET_BASE_URL)
     proxy = urlparse(ZAP_BASE_URL)
-
-    for allowed_origin in TARGET_ALLOWED_ORIGINS:
-        parsed_origin = urlparse(allowed_origin)
-        try:
-            origin_port = parsed_origin.port
-        except ValueError:
-            raise ValueError("Invalid TARGET_ALLOWED_ORIGINS entry")
-
-        if (
-            parsed_origin.scheme not in ("http", "https")
-            or not parsed_origin.hostname
-            or parsed_origin.path not in ("", "/")
-            or parsed_origin.username is not None
-            or parsed_origin.password is not None
-            or parsed_origin.query
-            or parsed_origin.fragment
-        ):
-            raise ValueError("Invalid TARGET_ALLOWED_ORIGINS entry")
 
     if (
         target.scheme not in ("http", "https")
@@ -3651,7 +3603,7 @@ def _sanitize_crawl_data(value, key=None):
             lambda match: match.group(1) + match.group(2) + "[MASKED]",
             value
         )
-        sanitized = parsed.path
+
         sanitized = re.sub(
             r"https?://[^\s\"'<>]+",
             lambda match: mask_url(match.group(0)),

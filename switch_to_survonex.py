@@ -28,8 +28,7 @@ import sys
 # ---------------------------------------------------------------------
 SURVONEX_CONFIG = {
     "TARGET_BASE_URL": "https://my.survonex.ir",
-    "TARGET_WORKSPACE": "",
-    "TARGET_LOGIN_APP": "",
+    "TARGET_ALLOWED_ORIGINS": "https://myapi.survonex.ir",
     "TARGET_APPS": "survonex",
     "LOGIN_URL": "https://my.survonex.ir/auth",
     "AUTH_MODE": "captcha_only",

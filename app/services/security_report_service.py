@@ -346,11 +346,7 @@ class SecurityReportService:
 
         try:
             parsed = urlsplit(url)
-            path = re.sub(
-                r"(?i)(/ords/r/[^/?#]+/[^/?#]+/[^/?#]+/)\d{6,}(?=/|$)",
-                r"\1[MASKED]",
-                parsed.path
-            )
+            path = parsed.path
             return self._sanitize_text(path) or "/"
         except Exception:
             return "نامشخص"

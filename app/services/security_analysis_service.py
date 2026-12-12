@@ -14,7 +14,7 @@ from urllib.parse import (
 
 class SecurityAnalysisService:
     """
-    Analyzes OWASP ZAP findings for Oracle APEX applications.
+    Analyzes web application security findings from automated and manual assessments.
 
     Features:
     - Sensitive information masking
@@ -1253,7 +1253,7 @@ class SecurityAnalysisService:
                     "evidence_basis": evidence_text,
                     "unknowns": (
                         "تمام جنبه‌های فنی این یافته نیازمند بررسی دستی است؛ "
-                        "اطلاعات APEX/ORDS در دادهٔ موجود کافی نیست."
+                        "اطلاعات برنامه/REST API در دادهٔ موجود کافی نیست."
                     ),
                     "recommended_action": (
                         "تحلیل دستی کامل توسط متخصص امنیت انجام شود و شواهد ZAP "
@@ -1538,8 +1538,8 @@ class SecurityAnalysisService:
 
         # Remove common technical names and standard abbreviations.
         technical_terms = (
-            r"\b(?:Oracle\s+APEX|Oracle\s+Database|"
-            r"OWASP|ORDS|CWE|WASC|CSP|CSRF|XSS|SQL|"
+            r"\b(?:Oracle\s+برنامه|Oracle\s+Database|"
+            r"OWASP|REST API|CWE|WASC|CSP|CSRF|XSS|SQL|"
             r"HTTP|HTTPS|HTML|CSS|JavaScript|JSON|"
             r"API|URL|URI|DOM|SSP|PAP|JWT|REST|"
             r"GET|POST|PUT|DELETE|PATCH|"
@@ -1755,9 +1755,9 @@ class SecurityAnalysisService:
 
 مواردی که نباید ترجمه یا تغییر داده شوند:
 
-- Oracle APEX
+- برنامه وب
 - Oracle Database
-- ORDS
+- REST API
 - OWASP
 - CWE
 - CSP
@@ -1812,7 +1812,7 @@ class SecurityAnalysisService:
         risk_summary,
         findings,
         finding_groups,
-        apex_context
+        crawl_context
     ):
 
         findings_data = json.dumps(
@@ -1833,8 +1833,8 @@ class SecurityAnalysisService:
             indent=2
         )
 
-        apex_context_data = json.dumps(
-            apex_context,
+        crawl_context_data = json.dumps(
+            crawl_context,
             ensure_ascii=False,
             indent=2
         )
@@ -1856,14 +1856,14 @@ class SecurityAnalysisService:
 
         return f"""
 شما یک تحلیلگر ارشد امنیت نرم‌افزار با تخصص در
-Oracle APEX، Oracle Database، ORDS و OWASP هستید.
+امنیت برنامه‌های وب، APIها و استانداردهای OWASP هستید.
 
 وظیفه شما تحلیل یافته‌های واقعی دریافت‌شده از ابزار پویش امنیتی است.
 
 الزام زبان گزارش:
 - تمام متن‌های قابل مشاهده برای کاربر باید فارسی روان و دقیق باشند.
 - عنوان یافته‌ها، خلاصه مدیریتی، شرح فنی، اثر امنیتی، ارزیابی اطمینان، راهکارها، برنامه راستی‌آزمایی و محدودیت‌ها باید فارسی باشند.
-- فقط شناسه‌ها و اصطلاحات فنی استاندارد مانند OWASP، CWE، CSP، CSRF، XSS، Oracle APEX، ORDS، نام پارامترها، URL، HTTP Method، Plugin ID و finding_id را به شکل اصلی حفظ کنید.
+- فقط شناسه‌ها و اصطلاحات فنی استاندارد مانند OWASP، CWE، CSP، CSRF، XSS، برنامه وب، REST API، نام پارامترها، URL، HTTP Method، Plugin ID و finding_id را به شکل اصلی حفظ کنید.
 - عنوان انگلیسی هشدار را در متن کاربرپسند تکرار نکنید؛ در صورت نیاز معادل فارسی آن را بنویسید.
 - خروجی را فقط با ساختار JSON خواسته‌شده ارائه کنید؛ خروجی Markdown یا متن آزاد قابل قبول نیست.
 
@@ -1902,7 +1902,7 @@ Oracle APEX، Oracle Database، ORDS و OWASP هستید.
 {groups_data}
 
 شواهد واقعی ساختار و رفتار برنامه از پیمایش مرورگر:
-{apex_context_data}
+{crawl_context_data}
 
 یافته‌های امنیتی:
 {findings_data}
@@ -1928,43 +1928,31 @@ Oracle APEX، Oracle Database، ORDS و OWASP هستید.
 14. برای هر گروه مشابه فقط یک تحلیل ارائه دهید.
 15. از ساختن finding_id جدید خودداری کنید.
 
-========================================
-ملاحظات اختصاصی Oracle APEX
-========================================
+اصول عمومی تحلیل امنیت برنامه‌های وب
 
-موارد زیر را در نظر بگیرید:
+موارد زیر را متناسب با فناوری واقعی هدف و شواهد موجود بررسی کنید:
 
-- Session State Protection
-- Page Access Protection
-- Authorization Schemes
-- Authentication
-- Access Control
-- Session Management
-- APEX Session State
-- Application Processes
-- Page Processes
-- Dynamic Actions
-- Interactive Reports
-- ORDS Security
-- SQL Injection
-- Cross-Site Scripting
-- CSRF
-- File Upload Security
-- Database Privileges
+- احراز هویت و مدیریت نشست
+- کنترل دسترسی و مجوزدهی سمت سرور
+- امنیت API و اعتبارسنجی ورودی‌ها
+- SQL Injection و سایر تزریق‌ها
+- Cross-Site Scripting و امنیت خروجی
+- CSRF و اعتبارسنجی درخواست‌های تغییردهنده اطلاعات
+- امنیت بارگذاری و دریافت فایل
+- پیکربندی TLS و هدرهای امنیتی
+- افشای اطلاعات حساس و مدیریت اسرار
+- محدودسازی نرخ درخواست و کنترل سوءاستفاده
+- امنیت CORS و سیاست‌های مبدأ
 
 نکات مهم:
 
 - نبود CSP به‌تنهایی اثبات XSS نیست.
-- هشدار CSRF با اطمینان پایین در Oracle APEX نیازمند
-  بررسی Session State Protection، checksum و فرآیندهای
-  تغییردهنده اطلاعات است.
-- وجود فیلدهای اختصاصی APEX به‌تنهایی اثبات حفاظت کامل CSRF نیست.
 - تشخیص Potential XSS اثبات اجرای JavaScript نیست.
-- برای CSP پیشنهاد عمومی و بدون بررسی وابستگی‌های APEX
-  شامل unsafe-inline و unsafe-eval ارائه نکنید.
+- هشدار CSRF باید با توجه به نوع احراز هویت، روش ارسال درخواست و وجود کنترل ضد CSRF ارزیابی شود.
+- وجود Cookie یا Token به‌تنهایی اثبات حفاظت مناسب نشست نیست؛ ویژگی‌هایی مانند Secure، HttpOnly، SameSite، انقضا و چرخش نشست را بررسی کنید.
 - برای CSP ابتدا ارزیابی Report-Only و شناسایی منابع لازم را پیشنهاد دهید.
-- تست مخرب یا Active Scan پیشنهاد نکنید.
-- در مورد افشای شناسه نشست در URL، مقدار واقعی آن را تکرار نکنید.
+- تست مخرب یا Active Scan پیشنهاد نکنید، مگر اینکه مجوز و محدوده آن صریحاً تأیید شده باشد.
+- در مورد افشای شناسه نشست یا توکن، مقدار واقعی آن را تکرار نکنید.
 
 ========================================
 خروجی مورد انتظار
@@ -2023,8 +2011,8 @@ Oracle APEX، Oracle Database، ORDS و OWASP هستید.
       "security_impact": "اثر امنیتی",
       "confidence_assessment": "ارزیابی اطمینان",
       "application_context": "صفحه، فرم، فیلد یا مؤلفه مشاهده‌شده مرتبط با این یافته",
-      "evidence_basis": "شواهد مشخص ZAP و Playwright که تحلیل بر اساس آن‌ها انجام شده است",
-      "unknowns": "اطلاعات APEX که در داده موجود نیست و برای نتیجه قطعی لازم است",
+      "evidence_basis": "شواهد مشخص یافته‌های پویش و پیمایش مرورگر که تحلیل بر اساس آن‌ها انجام شده است",
+      "unknowns": "اطلاعات فنی که در داده موجود نیست و برای نتیجه قطعی لازم است",
       "verification_needed": true,
       "recommended_action": "راهکار اصلاح",
       "verification_method": "روش بررسی رفع مشکل"
@@ -2059,17 +2047,17 @@ Oracle APEX، Oracle Database، ORDS و OWASP هستید.
   ]
 }}
 
-قواعد تخصصی تحلیل مبتنی بر شواهد APEX:
+قواعد تخصصی تحلیل مبتنی بر شواهد برنامه:
 
 - ابتدا صفحات، فرم‌ها، عناصر تعاملی و درخواست‌های شبکه را بررسی کنید.
 - هر یافته را به صفحه، فرم، فیلد یا درخواست مشاهده‌شده مرتبط کنید؛ اگر ارتباط قابل اثبات نیست، صریحاً اعلام کنید.
 - بین مشاهده مستقیم، استنباط فنی و اطلاعات در دسترس نیست تفاوت بگذارید.
-- تنظیمات APEX یا مؤلفه‌هایی را که در داده مشاهده نشده‌اند، فرض نکنید.
+- تنظیمات برنامه یا مؤلفه‌هایی را که در داده مشاهده نشده‌اند، فرض نکنید.
 - وجود pSalt یا pPageFormRegionChecksums به‌تنهایی اثبات Session State Protection یا حفاظت CSRF نیست.
 - اگر تنظیمات SSP، Page Access Protection، Authorization Scheme، Authentication Scheme یا Processها قابل مشاهده نیستند، آن‌ها را به‌عنوان موارد نیازمند بررسی اعلام کنید.
 - برای CSRF نوع عملیات، متد درخواست، وضعیت احراز هویت و شواهد واقعی محافظت را بررسی کنید؛ فقدان توکن قابل مشاهده به‌تنهایی اثبات آسیب‌پذیری نیست.
 - برای XSS منبع ورودی، محل استفاده، context خروجی، encoding و امکان اجرای واقعی را بررسی کنید؛ کنترل یک attribute به‌تنهایی اثبات XSS نیست.
-- برای CSP وابستگی‌های APEX را در نظر بگیرید؛ ابتدا Report-Only و پایش نقض‌ها را پیشنهاد دهید و سیاست حدسی نسازید.
+- برای CSP وابستگی‌های برنامه را در نظر بگیرید؛ ابتدا Report-Only و پایش نقض‌ها را پیشنهاد دهید و سیاست حدسی نسازید.
 - وجود لینک یا صفحه در Crawl را معادل مجاز بودن دسترسی ندانید.
 - اگر داده شبکه خالی یا ناقص است، از آن نتیجه امنیتی نسازید و محدودیت را در limitations درج کنید.
 - برای تمام گروه‌های یکتای ورودی دقیقاً یک تحلیل مستقل ارائه کنید.
@@ -2323,7 +2311,7 @@ Oracle APEX، Oracle Database، ORDS و OWASP هستید.
                 group["alert"] = persian_title
 
     # =================================
-    # Build Oracle APEX Crawl Context
+    # Build برنامه وب Crawl Context
     # =================================
 
     def _scrub_tool_names(self, value):
@@ -2376,7 +2364,7 @@ Oracle APEX، Oracle Database، ORDS و OWASP هستید.
             }
         return value
 
-    def _build_apex_context(self, crawl_context):
+    def _build_crawl_context(self, crawl_context):
         """Sanitize and bound Playwright crawl data before adding it to the AI prompt."""
 
         if crawl_context is None:
@@ -2465,7 +2453,7 @@ Oracle APEX، Oracle Database، ORDS و OWASP هستید.
                 result["pages"] = page_details
                 result["limitations"] = [
                     "اطلاعات Crawl فقط رفتار مشاهده‌شده در مرورگر را نشان می‌دهد؛ "
-                    "تنظیمات داخلی APEX از آن قابل استنتاج قطعی نیست."
+                    "تنظیمات داخلی برنامه از آن قابل استنتاج قطعی نیست."
                 ]
         else:
             result = {"available": True, "data": {"items": sanitized}}
@@ -2562,7 +2550,7 @@ Oracle APEX، Oracle Database، ORDS و OWASP هستید.
         risk_summary,
         selected_findings,
         selected_groups,
-        apex_context
+        crawl_context
     ):
         """Analyze finding groups in batches, splitting invalid batches to recover."""
 
@@ -2611,7 +2599,7 @@ Oracle APEX، Oracle Database، ORDS و OWASP هستید.
                 risk_summary=risk_summary,
                 findings=batch_findings,
                 finding_groups=group_batch,
-                apex_context=apex_context
+                crawl_context=crawl_context
             )
 
             try:
@@ -2969,7 +2957,7 @@ Oracle APEX، Oracle Database، ORDS و OWASP هستید.
             if group["finding_id"] in selected_ids
         ]
 
-        apex_context = self._build_apex_context(crawl_context)
+        crawl_context = self._build_crawl_context(crawl_context)
 
         structured_analysis = self._analyze_findings_in_batches(
             application=application,
@@ -2979,7 +2967,7 @@ Oracle APEX، Oracle Database، ORDS و OWASP هستید.
             risk_summary=risk_summary,
             selected_findings=selected_findings,
             selected_groups=selected_groups,
-            apex_context=apex_context
+            crawl_context=crawl_context
         )
 
         analysis = json.dumps(

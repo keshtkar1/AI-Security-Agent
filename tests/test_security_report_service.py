@@ -28,14 +28,14 @@ class SecurityReportServiceHardeningTests(unittest.TestCase):
     def test_sanitize_text_masks_session_parameter(self):
         value = "POST /api/login session=SECRET123&item=visible"
         result = self.service._sanitize_text(value)
-        self.assertIn("p_session=[MASKED]", result)
+        self.assertIn("session=[MASKED]", result)
         self.assertNotIn("SECRET123", result)
         self.assertIn("item=visible", result)
 
     def test_sanitize_url_masks_sensitive_values_in_query_path_and_fragment(self):
         value = (
-            "https://example.test/ords/r/app/login;p_session=PATHSECRET"
-            "?p_token=QUERYSECRET&item=visible#session=FRAGMENTSECRET"
+            "https://example.test/api/login;session=PATHSECRET"
+            "?token=QUERYSECRET&item=visible#session=FRAGMENTSECRET"
         )
         result = self.service._sanitize_url(value)
         for secret in ("PATHSECRET", "QUERYSECRET", "FRAGMENTSECRET"):
@@ -44,7 +44,7 @@ class SecurityReportServiceHardeningTests(unittest.TestCase):
         self.assertIn("item=visible", result)
 
     def test_sanitize_text_masks_auth_and_path_parameter_values(self):
-        value = "/ords/r/app/p_session=PATHSECRET p_auth=AUTHSECRET"
+        value = "/api/login/session=PATHSECRET auth=AUTHSECRET"
         result = self.service._sanitize_text(value)
         self.assertNotIn("PATHSECRET", result)
         self.assertNotIn("AUTHSECRET", result)

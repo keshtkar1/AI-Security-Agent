@@ -2646,41 +2646,15 @@ def crawl_application(
                         continue
 
     # --------------------------------------------------------
-    # Capture authenticated APEX session
-    # --------------------------------------------------------
+    # Browser authentication state is retained by the Playwright
+    # context (cookies and web storage). The crawler does not use
+    # technology-specific URL session identifiers.
 
-    # First, try the selected manual URL or current browser URL.
-    # If a session has already been captured, do not discard it.
-
-    if not AUTHENTICATED_SESSION_PARAMS:
-
-        AUTHENTICATED_SESSION_PARAMS = (
-            get_authenticated_session_params(
-                page,
-                preferred_url=(
-                    start_url
-                    if start_url
-                    else None
-                )
-            )
-        )
-
-    # If still empty, try the selected frame URL.
-
-    if (
-        not AUTHENTICATED_SESSION_PARAMS
-        and preferred_frame_url
-    ):
-
-        AUTHENTICATED_SESSION_PARAMS = (
-            extract_apex_session_params(
-                preferred_frame_url
-            )
-        )
+    AUTHENTICATED_SESSION_PARAMS = []
 
     print(
-        "\nAuthenticated APEX session detected:",
-        bool(AUTHENTICATED_SESSION_PARAMS)
+        "\nAuthenticated browser context retained:",
+        bool(page.context.cookies())
     )
 
     # --------------------------------------------------------
@@ -2777,10 +2751,7 @@ def crawl_application(
                     # Apply authenticated APEX session
                     # --------------------------------------------
 
-                    navigation_url = apply_authenticated_session(
-                        current_url,
-                        AUTHENTICATED_SESSION_PARAMS
-                    )
+                    navigation_url = current_url
 
                     print(
                         "Navigating with authenticated session:",
@@ -2865,15 +2836,6 @@ def crawl_application(
                 # Refresh session if a new session appears
                 # ------------------------------------------------
 
-                # The session in the browser URL may change after
-                # an APEX redirect. Refresh it for subsequent pages.
-
-                update_authenticated_session(
-                    page,
-                    preferred_url=actual_url
-                )
-
-                # ------------------------------------------------
                 # Page title
                 # ------------------------------------------------
 
@@ -4403,25 +4365,14 @@ def authenticate_user(page):
     verify_authentication(page)
 
     # --------------------------------------------------------
-    # Capture authenticated session (APEX targets only)
-    # --------------------------------------------------------
-    # Non-APEX targets (Angular/SPA such as Survonex) authenticate via
-    # cookies/localStorage retained by the browser context, so there is
-    # no URL session parameter to extract; AUTHENTICATED_SESSION_PARAMS
-    # stays empty and session injection is a no-op during crawling.
+    # Authentication state remains in the browser context.
+    # No application-specific session identifier is injected into URLs.
+    AUTHENTICATED_SESSION_PARAMS = []
 
-    AUTHENTICATED_SESSION_PARAMS = (
-        get_authenticated_session_params(page)
+    print(
+        "Authenticated browser context retained:",
+        bool(page.context.cookies())
     )
-
-    if AUTHENTICATED_SESSION_PARAMS:
-        print(
-            "Authenticated APEX session detected: True"
-        )
-    else:
-        print(
-            "Authenticated session retained via browser context: True"
-        )
 
     return True
 
@@ -4636,36 +4587,11 @@ def process_manual_applications(
                 )
 
             # ------------------------------------------------
-            # Capture session from selected URL/frame
-            # ------------------------------------------------
-
-            # If a session is present in the selected application
-            # URL, use it for this crawl.
-
-            selected_session_params = (
-                extract_apex_session_params(
-                    selected_url
-                )
-            )
-
-            if selected_session_params:
-
-                global AUTHENTICATED_SESSION_PARAMS
-
-                AUTHENTICATED_SESSION_PARAMS = (
-                    selected_session_params
-                )
-
-            else:
-
-                update_authenticated_session(
-                    selected_page,
-                    preferred_url=selected_url
-                )
-
+            # The selected page already belongs to the authenticated
+            # browser context; preserve its cookies and web storage.
             print(
-                "Authenticated APEX session available:",
-                bool(AUTHENTICATED_SESSION_PARAMS)
+                "Authenticated browser context available:",
+                bool(selected_page.context.cookies())
             )
 
             print(

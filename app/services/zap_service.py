@@ -51,6 +51,17 @@ class ZAPService:
             "TARGET_BASE_URL"
         ).rstrip("/")
 
+        self.allowed_origin_urls = [self.target_base_url]
+        self.allowed_origins = set()
+        for origin_url in [
+            item.strip()
+            for item in os.getenv("TARGET_ALLOWED_ORIGINS", "").split(",")
+            if item.strip()
+        ]:
+            normalized_origin = origin_url.rstrip("/")
+            if normalized_origin not in self.allowed_origin_urls:
+                self.allowed_origin_urls.append(normalized_origin)
+
         # Applications are logical assessment identifiers.
         # The target origin and path are validated independently.
 
@@ -101,6 +112,30 @@ class ZAPService:
             or target_url.fragment
         ):
             raise ValueError("Invalid TARGET_BASE_URL")
+
+        for origin_url in self.allowed_origin_urls:
+            parsed_origin = urlparse(origin_url)
+            try:
+                origin_port = parsed_origin.port
+            except ValueError:
+                raise ValueError("Invalid TARGET_ALLOWED_ORIGINS entry")
+
+            if (
+                parsed_origin.scheme not in ("http", "https")
+                or not parsed_origin.hostname
+                or parsed_origin.path not in ("", "/")
+                or parsed_origin.username is not None
+                or parsed_origin.password is not None
+                or parsed_origin.query
+                or parsed_origin.fragment
+            ):
+                raise ValueError("Invalid TARGET_ALLOWED_ORIGINS entry")
+
+            self.allowed_origins.add((
+                parsed_origin.scheme.lower(),
+                parsed_origin.hostname.lower(),
+                origin_port
+            ))
 
         if not self.allowed_apps:
             raise ValueError("TARGET_APPS is empty")
@@ -237,10 +272,14 @@ class ZAPService:
                 "Invalid target URL port"
             )
 
+        target_origin = (
+            parsed.scheme.lower(),
+            (parsed.hostname or "").lower(),
+            parsed_port
+        )
+
         if (
-            parsed.scheme != base.scheme
-            or parsed.hostname != base.hostname
-            or parsed_port != base_port
+            target_origin not in self.allowed_origins
             or parsed.username is not None
             or parsed.password is not None
         ):
@@ -294,11 +333,15 @@ class ZAPService:
 
             return False
 
-        # Validate origin
+        # Validate against the explicit origin allowlist.
+        alert_origin = (
+            parsed_alert.scheme.lower(),
+            (parsed_alert.hostname or "").lower(),
+            alert_port
+        )
+
         if (
-            parsed_alert.scheme != parsed_target.scheme
-            or parsed_alert.hostname != parsed_target.hostname
-            or alert_port != target_port
+            alert_origin not in self.allowed_origins
             or parsed_alert.username is not None
             or parsed_alert.password is not None
         ):
@@ -311,20 +354,20 @@ class ZAPService:
         ):
             return False
 
-        # Exact application path boundary.
-        # When the target is at the host root (
-        # application_path == ""), every path on the authorized host is
-        # in scope; only enforce the boundary when a concrete path exists.
-        application_path = parsed_target.path.rstrip("/")
-        alert_path = parsed_alert.path.rstrip("/")
+        # Enforce the application path only on the primary target origin.
+        primary_target = urlparse(self.target_base_url)
+        primary_origin = (
+            primary_target.scheme.lower(),
+            (primary_target.hostname or "").lower(),
+            primary_target.port
+        )
 
-        if application_path:
-
-            if (
+        if alert_origin == primary_origin:
+            application_path = parsed_target.path.rstrip("/")
+            alert_path = parsed_alert.path.rstrip("/")
+            if application_path and (
                 alert_path != application_path
-                and not alert_path.startswith(
-                    application_path + "/"
-                )
+                and not alert_path.startswith(application_path + "/")
             ):
                 return False
 
@@ -612,66 +655,67 @@ class ZAPService:
         )
 
         all_alerts = []
-        start = 0
         reported_total = None
 
-        while True:
+        for origin_url in self.allowed_origin_urls:
+            start = 0
+            origin_total = None
 
-            result = self._request(
-                "core",
-                "view",
-                "alerts",
-                {
-                    "baseurl": target_url,
-                    "start": start,
-                    "count": self.alert_page_size
-                }
-            )
-
-            alerts = result.get("alerts", [])
-
-            if not isinstance(alerts, list):
-                raise RuntimeError(
-                    "Invalid alerts response from ZAP"
+            while True:
+                result = self._request(
+                    "core",
+                    "view",
+                    "alerts",
+                    {
+                        "baseurl": origin_url,
+                        "start": start,
+                        "count": self.alert_page_size
+                    }
                 )
 
-            if "totalResults" in result:
+                alerts = result.get("alerts", [])
+                if not isinstance(alerts, list):
+                    raise RuntimeError("Invalid alerts response from ZAP")
 
-                try:
+                if "totalResults" in result:
+                    try:
+                        origin_total = int(result["totalResults"])
+                    except (ValueError, TypeError):
+                        raise RuntimeError("Invalid totalResults from ZAP")
+                    if origin_total < 0:
+                        raise RuntimeError("Invalid totalResults from ZAP")
 
-                    reported_total = int(
-                        result["totalResults"]
-                    )
+                if not alerts:
+                    break
 
-                except (ValueError, TypeError):
+                all_alerts.extend(alerts)
 
-                    raise RuntimeError(
-                        "Invalid totalResults from ZAP"
-                    )
+                if origin_total is not None and start + len(alerts) >= origin_total:
+                    break
 
-                if reported_total < 0:
-                    raise RuntimeError(
-                        "Invalid totalResults from ZAP"
-                    )
+                start += len(alerts)
 
-            if not alerts:
-                break
+                if origin_total is None and len(alerts) < self.alert_page_size:
+                    break
 
-            all_alerts.extend(alerts)
-
-            if (
-                reported_total is not None
-                and len(all_alerts) >= reported_total
-            ):
-                break
-
-            start += len(alerts)
-
-            if (
-                reported_total is None
-                and len(alerts) < self.alert_page_size
-            ):
-                break
+        # Deduplicate alerts returned by overlapping ZAP contexts.
+        unique_alerts = []
+        seen_alerts = set()
+        for alert in all_alerts:
+            if not isinstance(alert, dict):
+                continue
+            identity = (
+                alert.get("alertRef"),
+                alert.get("pluginId"),
+                alert.get("url"),
+                alert.get("method"),
+                alert.get("param"),
+                alert.get("attack")
+            )
+            if identity in seen_alerts:
+                continue
+            seen_alerts.add(identity)
+            unique_alerts.append(alert)
 
         # Additional application-level filtering
         filtered_alerts = [

@@ -2809,7 +2809,7 @@ __CSS__
 
   <header class="hero">
     <h1>گزارش ارزیابی امنیتی</h1>
-    <p class="sub">تحلیل امنیتی اپلیکیشن‌های Oracle APEX</p>
+    <p class="sub">گزارش تحلیل امنیتی برنامه‌های وب</p>
     <div class="chips">
       __APP_CHIPS____ID_CHIP____STATUS_CHIP____DATE_CHIP__
     </div>

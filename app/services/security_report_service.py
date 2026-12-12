@@ -42,13 +42,10 @@ class SecurityReportService:
             "session",
             "sessionid",
             "session_id",
-            "p_context",
-            "cs",
-            "dialogcs",
-            "csrf",
+                    "cs",
+                    "csrf",
             "csrf_token",
-            "p_checksum",
-            "checksum",
+                    "checksum",
             "ck",
             "sid",
             "jsessionid",
@@ -203,7 +200,7 @@ class SecurityReportService:
         sensitive_key = (
             r"[A-Za-z0-9_.-]*"
             r"(?:session|context|token|password|passwd|secret|credential|"
-            r"api[_-]?key|cookie|authorization|auth|csrf|dialogcs|cs)"
+            r"api[_-]?key|cookie|authorization|auth|csrf|cs)"
             r"[A-Za-z0-9_.-]*"
         )
         pattern = re.compile(

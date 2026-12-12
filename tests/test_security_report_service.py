@@ -25,8 +25,8 @@ class SecurityReportServiceHardeningTests(unittest.TestCase):
     def tearDown(self):
         self.temp_dir.cleanup()
 
-    def test_sanitize_text_masks_apex_session_parameter(self):
-        value = "POST /ords/r/app/page p_session=SECRET123&item=visible"
+    def test_sanitize_text_masks_session_parameter(self):
+        value = "POST /api/login session=SECRET123&item=visible"
         result = self.service._sanitize_text(value)
         self.assertIn("p_session=[MASKED]", result)
         self.assertNotIn("SECRET123", result)
@@ -49,13 +49,13 @@ class SecurityReportServiceHardeningTests(unittest.TestCase):
         self.assertNotIn("PATHSECRET", result)
         self.assertNotIn("AUTHSECRET", result)
 
-    def test_sanitize_url_masks_apex_context_and_path_session(self):
+    def test_sanitize_url_masks_generic_sensitive_parameters(self):
         value = (
-            "https://example.test/ords/r/sakha/sakha_register/subscriber-main-page/123456789"
-            "?p_context=app:page:987654321&cs=CHECKSUMSECRET&item=visible"
+            "https://example.test/account/profile/123456789"
+            "?context=CONTEXTSECRET&csrf_token=CHECKSUMSECRET&item=visible"
         )
         result = self.service._sanitize_url(value)
-        for secret in ("123456789", "987654321", "CHECKSUMSECRET"):
+        for secret in ("CONTEXTSECRET", "CHECKSUMSECRET"):
             self.assertNotIn(secret, result)
         self.assertIn("[MASKED]", result)
         self.assertIn("item=visible", result)

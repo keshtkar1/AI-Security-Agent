@@ -39,13 +39,10 @@ class SecurityAnalysisService:
             "session",
             "sessionid",
             "session_id",
-            "p_context",
-            "cs",
-            "dialogcs",
-            "csrf",
+                    "cs",
+                    "csrf",
             "csrf_token",
-            "p_checksum",
-            "checksum",
+                    "checksum",
             "ck",
             "sid",
             "jsessionid",
@@ -512,7 +509,7 @@ class SecurityAnalysisService:
         pattern = re.compile(
             r"(?i)"
             r"(^|[?&])"
-            r"((?:session|sessionid|session_id|p_context|dialogCs|cs|sid|"
+            r"((?:session|sessionid|session_id|sid|"
             r"jsessionid|phpsessid|aspsessionid|"
             r"access_token|refresh_token|token|"
             r"authorization|auth|password|passwd|"

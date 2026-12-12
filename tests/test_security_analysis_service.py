@@ -65,7 +65,7 @@ class SecurityAnalysisServiceValidationTests(unittest.TestCase):
                     "confidence_assessment": "اطمینان متوسط",
                     "application_context": "صفحه مشاهده‌شده",
                     "evidence_basis": "شواهد ZAP و Crawl",
-                    "unknowns": "تنظیمات داخلی APEX در دسترس نیست",
+                    "unknowns": "تنظیمات داخلی سمت سرور در دسترس نیست",
                     "verification_needed": True,
                     "recommended_action": "بررسی تنظیمات محافظتی",
                     "verification_method": "تکرار آزمون پس از اصلاح",
@@ -80,9 +80,9 @@ class SecurityAnalysisServiceValidationTests(unittest.TestCase):
         self.assertIsNotNone(result)
         self.assertEqual(len(result["finding_analysis"]), 1)
 
-    def test_crawl_context_is_compacted_for_apex_analysis(self):
-        context = self.service._build_apex_context({
-            "application": "sakha_register",
+    def test_crawl_context_is_compacted_for_web_analysis(self):
+        context = self.service._build_crawl_context({
+            "application": "web_app",
             "crawl_strategy": "configured_pages_only",
             "total_visited_pages": 1,
             "page_details": [{
@@ -91,11 +91,11 @@ class SecurityAnalysisServiceValidationTests(unittest.TestCase):
                 "page_status": "visited",
                 "page_text": "فرم ثبت اطلاعات",
                 "page_text_length": 16,
-                "forms": [{"id": "wwvFlowForm", "method": "POST"}],
+                "forms": [{"id": "loginForm", "method": "POST"}],
                 "elements": [{
                     "tag": "input",
                     "type": "hidden",
-                    "name": "pSalt",
+                    "name": "csrf_token",
                     "text": "",
                     "attributes": {}
                 }]
@@ -104,7 +104,7 @@ class SecurityAnalysisServiceValidationTests(unittest.TestCase):
         })
         self.assertEqual(context["context_status"], "available")
         self.assertEqual(context["pages"][0]["forms"][0]["method"], "POST")
-        self.assertEqual(context["pages"][0]["elements"][0]["name"], "pSalt")
+        self.assertEqual(context["pages"][0]["elements"][0]["name"], "csrf_token")
         self.assertTrue(context["limitations"])
 
 
@@ -162,14 +162,14 @@ class SecurityAnalysisServiceValidationTests(unittest.TestCase):
 
         with patch.dict(os.environ, {"AI_ANALYSIS_BATCH_SIZE": "2"}):
             result = service._analyze_findings_in_batches(
-                application="sakha_register",
+                application="web_app",
                 total_findings=5,
                 analyzed_findings=5,
                 truncated=False,
                 risk_summary={"high": 0, "medium": 1},
                 selected_findings=findings,
                 selected_groups=groups,
-                apex_context={"available": False}
+                crawl_context={"available": False}
             )
 
         self.assertEqual(len(ai.calls), 3)
@@ -231,14 +231,14 @@ class SecurityAnalysisServiceValidationTests(unittest.TestCase):
 
         with patch.dict(os.environ, {"AI_ANALYSIS_BATCH_SIZE": "2"}):
             result = service._analyze_findings_in_batches(
-                application="sakha_register",
+                application="web_app",
                 total_findings=2,
                 analyzed_findings=2,
                 truncated=False,
                 risk_summary={"high": 0, "medium": 1},
                 selected_findings=findings,
                 selected_groups=groups,
-                apex_context={"available": False}
+                crawl_context={"available": False}
             )
 
         self.assertEqual([len(call) for call in ai.calls], [2, 1, 1])
@@ -289,12 +289,12 @@ class SecurityAnalysisServiceValidationTests(unittest.TestCase):
         )
         self.assertIsNone(result)
 
-    def test_apex_context_and_path_session_are_masked(self):
+    def test_sensitive_session_tokens_are_masked(self):
         result = self.service._sanitize_url(
-            "https://example.test/ords/r/sakha/sakha_register/page/123456789"
-            "?p_context=app:page:987654321&cs=CHECKSUMSECRET&item=visible"
+            "https://example.test/account/profile/123456789"
+            "?context=CONTEXTSECRET&csrf_token=CHECKSUMSECRET&item=visible"
         )
-        for secret in ("123456789", "987654321", "CHECKSUMSECRET"):
+        for secret in ("CONTEXTSECRET", "CHECKSUMSECRET"):
             self.assertNotIn(secret, result)
         self.assertIn("[MASKED]", result)
         self.assertIn("item=visible", result)

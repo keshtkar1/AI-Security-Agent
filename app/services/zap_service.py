@@ -51,14 +51,14 @@ class ZAPService:
             "TARGET_BASE_URL"
         ).rstrip("/")
 
-        self.allowed_origin_urls = [self.target_base_url]
+        self.allowed_origin_urls = [self.target_base_url.rstrip("/") + "/"]
         self.allowed_origins = set()
         for origin_url in [
             item.strip()
             for item in os.getenv("TARGET_ALLOWED_ORIGINS", "").split(",")
             if item.strip()
         ]:
-            normalized_origin = origin_url.rstrip("/")
+            normalized_origin = origin_url.rstrip("/") + "/"
             if normalized_origin not in self.allowed_origin_urls:
                 self.allowed_origin_urls.append(normalized_origin)
 

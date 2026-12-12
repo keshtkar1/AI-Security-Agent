@@ -720,7 +720,7 @@ class ZAPService:
         # Additional application-level filtering
         filtered_alerts = [
             alert
-            for alert in all_alerts
+            for alert in unique_alerts
             if self._is_alert_in_application_scope(
                 alert,
                 target_url

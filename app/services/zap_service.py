@@ -51,15 +51,8 @@ class ZAPService:
             "TARGET_BASE_URL"
         ).rstrip("/")
 
-        # TARGET_WORKSPACE is APEX-specific (the ORDS workspace). For
-        # non-APEX targets such as Angular/SPA apps it may be empty; in
-        # that case the service runs in "simple host" mode and skips the
-        # /ords/r/<workspace>/<app>/ path validation.
-        self.target_workspace = os.getenv(
-            "TARGET_WORKSPACE", ""
-        ).strip()
-
-        self.is_apex = bool(self.target_workspace)
+        # Applications are logical assessment identifiers.
+        # The target origin and path are validated independently.
 
         self.allowed_apps = {
             app.strip()
@@ -108,12 +101,6 @@ class ZAPService:
             or target_url.fragment
         ):
             raise ValueError("Invalid TARGET_BASE_URL")
-
-        if self.is_apex and not re.fullmatch(
-            r"[A-Za-z0-9_-]+",
-            self.target_workspace
-        ):
-            raise ValueError("Invalid TARGET_WORKSPACE")
 
         if not self.allowed_apps:
             raise ValueError("TARGET_APPS is empty")
@@ -219,23 +206,9 @@ class ZAPService:
     # =================================
     def get_application_url(self, application):
 
-        application = self._validate_application(
-            application
-        )
+        self._validate_application(application)
 
-        if self.is_apex:
-
-            target_url = (
-                f"{self.target_base_url}/ords/r/"
-                f"{self.target_workspace}/"
-                f"{application}/"
-            )
-
-        else:
-
-            # Non-APEX target (e.g. Angular/SPA): the application is
-            # served at the target root, not under an ORDS path.
-            target_url = f"{self.target_base_url}/"
+        target_url = f"{self.target_base_url}/"
 
         return self._validate_target(target_url)
 
@@ -285,28 +258,8 @@ class ZAPService:
                 "Invalid target URL path"
             )
 
-        if self.is_apex:
-
-            path_parts = parsed.path.strip("/").split("/")
-
-            if len(path_parts) < 4:
-                raise ValueError(
-                    "Invalid target application path"
-                )
-
-            if (
-                path_parts[0] != "ords"
-                or path_parts[1] != "r"
-                or path_parts[2] != self.target_workspace
-                or path_parts[3] not in self.allowed_apps
-            ):
-                raise ValueError(
-                    "Target application is not authorized"
-                )
-
-        # Non-APEX mode: host/scheme/port match (validated above) is
-        # sufficient; any path under the target host is accepted.
-
+        # All paths under the configured target origin are allowed.
+ 
         return target_url
 
     # =================================

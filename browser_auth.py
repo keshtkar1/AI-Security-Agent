@@ -230,7 +230,6 @@ SENSITIVE_PARAMS = {
     "session",
     "sessionid",
     "cs",
-    "dialogcs",
     "password",
     "passwd",
     "cookie",
@@ -3641,7 +3640,7 @@ def _sanitize_crawl_data(value, key=None):
         return [_sanitize_crawl_data(item) for item in value]
     if isinstance(value, str):
         sanitized = re.sub(
-            r"(?i)(^|[?&;\s])((?:p_context|dialogCs|cs|p_session|session|sessionid|sid|token|access_token|refresh_token|authorization|password|passwd|api_key)=)([^&#;\s\"'<>]*)",
+            r"(?i)(^|[?&;\s])((?:cs|session|sessionid|sid|token|access_token|refresh_token|authorization|password|passwd|api_key)=)([^&#;\s\"'<>]*)",
             lambda match: match.group(1) + match.group(2) + "[MASKED]",
             value
         )

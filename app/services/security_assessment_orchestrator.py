@@ -17,7 +17,7 @@ from app.services.bis.bis_report_builder import build_bis_report
 
 class SecurityAssessmentOrchestrator:
     """
-    Coordinates security assessments across authorized Oracle APEX applications.
+    Coordinates security assessments across authorized web applications.
     Persists assessment data to a local JSON file.
     """
 

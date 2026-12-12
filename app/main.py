@@ -320,16 +320,6 @@ def run_passive_scan_only(assessment_id: str):
             )
         )
 
-        if assessment.get("applications") != ["sakha_register"]:
-
-            raise HTTPException(
-                status_code=400,
-                detail=(
-                    "This test endpoint only supports "
-                    "sakha_register"
-                )
-            )
-
         result = (
             security_assessment_orchestrator.wait_for_passive_scan(
                 assessment_id

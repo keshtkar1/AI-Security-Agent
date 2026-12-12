@@ -85,29 +85,12 @@ BROWSER_TIMEOUT = int(
 # Target Configuration
 # ============================================================
 
-# TARGET_BASE_URL is optional: when not set, it is auto-derived from the
-# first application's base URL in load_applications(). This prevents the
-# common "Application ... is outside TARGET_BASE_URL" error caused by a
-# mismatch between .env and applications.json for single-host targets
-# such as Survonex. Set it explicitly only for multi-app APEX servers
-# where it represents the shared server root.
+# TARGET_BASE_URL is optional and is auto-derived from the first
+# application's base URL when omitted.
 TARGET_BASE_URL = get_optional_env(
     "TARGET_BASE_URL",
     ""
 ).rstrip("/")
-
-# TARGET_WORKSPACE / TARGET_LOGIN_APP are APEX-specific (used only to
-# build the APEX login URL). They are optional for non-APEX targets such
-# as Angular/SPA apps, where LOGIN_URL is set directly instead.
-TARGET_WORKSPACE = get_optional_env(
-    "TARGET_WORKSPACE",
-    ""
-)
-
-TARGET_LOGIN_APP = get_optional_env(
-    "TARGET_LOGIN_APP",
-    ""
-)
 
 
 # ============================================================
@@ -124,14 +107,11 @@ ZAP_BASE_URL = get_required_env(
 # ============================================================
 
 # AUTH_MODE controls the login flow:
-#   "otp"           - APEX-style: username + password + manual CAPTCHA,
-#                     then request OTP, enter OTP, submit OTP (e.g. SAKHA).
-#   "captcha_only"  - username + password + manual CAPTCHA, then click the
-#                     login submit button (no OTP). Used by Angular/SPA
-#                     targets such as Survonex.
+#   "otp"           - username + password + CAPTCHA, then request and submit OTP.
+#   "captcha_only"  - username + password + CAPTCHA, then submit the login form.
 AUTH_MODE = get_optional_env(
     "AUTH_MODE",
-    "otp"
+    "captcha_only"
 ).strip().lower()
 
 OTP_MODAL_TIMEOUT = int(
@@ -213,9 +193,9 @@ MAX_JS_CANDIDATES_PER_PAGE = int(
     )
 )
 
-MAX_NETWORK_RECORDS = int(
+MAX_NETWORK_RECREST API = int(
     get_optional_env(
-        "MAX_NETWORK_RECORDS",
+        "MAX_NETWORK_RECREST API",
         "5000"
     )
 )
@@ -242,7 +222,6 @@ APPLICATIONS_FILE = BASE_DIR / "applications.json"
 SENSITIVE_PARAMS = {
     "session",
     "sessionid",
-    "p_context",
     "cs",
     "dialogcs",
     "password",
@@ -253,12 +232,9 @@ SENSITIVE_PARAMS = {
     "access_token",
     "auth",
     "authorization",
-    "p_session",
-    "apex_session",
     "refresh_token",
     "csrf",
     "csrf_token",
-    "p_checksum",
     "checksum",
     "ck",
     "s"
@@ -266,186 +242,6 @@ SENSITIVE_PARAMS = {
 
 
 # ============================================================
-# APEX Session Parameters
-# ============================================================
-
-APEX_SESSION_PARAMS = {
-    "session",
-    "p_session",
-    "apex_session",
-    "sessionid"
-}
-
-
-# ============================================================
-# Authenticated Session State
-# ============================================================
-
-# This variable stores the authenticated APEX session
-# only in memory. It is never written to reports or logs.
-
-AUTHENTICATED_SESSION_PARAMS = []
-
-
-def extract_apex_session_params(url):
-    """
-    Extracts APEX session parameters from a URL.
-
-    Session values must never be printed or saved
-    in crawl reports.
-    """
-
-    if not isinstance(url, str) or not url:
-        return []
-
-    try:
-
-        parsed = urlsplit(url)
-
-        return [
-            (key, value)
-            for key, value in parse_qsl(
-                parsed.query,
-                keep_blank_values=True
-            )
-            if (
-                key.lower() in APEX_SESSION_PARAMS
-                and value
-            )
-        ]
-
-    except Exception:
-
-        return []
-
-
-def get_authenticated_session_params(
-    page,
-    preferred_url=None
-):
-    """
-    Finds the authenticated APEX session from:
-    1. Preferred URL
-    2. Main browser page URL
-    3. Existing browser frames
-
-    The browser context is not recreated.
-    """
-
-    candidates = []
-
-    if preferred_url:
-        candidates.append(preferred_url)
-
-    try:
-        candidates.append(page.url)
-    except Exception:
-        pass
-
-    try:
-
-        for frame in page.frames:
-
-            if frame.url:
-                candidates.append(frame.url)
-
-    except Exception:
-        pass
-
-    for candidate in candidates:
-
-        session_params = extract_apex_session_params(
-            candidate
-        )
-
-        if session_params:
-            return session_params
-
-    return []
-
-
-def apply_authenticated_session(
-    target_url,
-    session_params
-):
-    """
-    Adds the authenticated APEX session to a configured URL.
-
-    If the configured URL already contains a session parameter,
-    its value is replaced with the authenticated session value.
-
-    All other query parameters are preserved.
-    """
-
-    if not session_params:
-        return target_url
-
-    parsed = urlsplit(target_url)
-
-    session_names = {
-        key.lower()
-        for key, _ in session_params
-    }
-
-    query_params = [
-        (key, value)
-        for key, value in parse_qsl(
-            parsed.query,
-            keep_blank_values=True
-        )
-        if key.lower() not in session_names
-    ]
-
-    query_params.extend(session_params)
-
-    return urlunsplit((
-        parsed.scheme,
-        parsed.netloc,
-        parsed.path,
-        urlencode(query_params),
-        parsed.fragment
-    ))
-
-
-def update_authenticated_session(
-    page,
-    preferred_url=None
-):
-    """
-    Refreshes the in-memory session from the current browser
-    URL or one of its frames.
-
-    Existing authenticated session is retained if no new
-    session parameter can be found.
-    """
-
-    global AUTHENTICATED_SESSION_PARAMS
-
-    detected_params = get_authenticated_session_params(
-        page,
-        preferred_url
-    )
-
-    if detected_params:
-
-        AUTHENTICATED_SESSION_PARAMS = detected_params
-
-        return True
-
-    return bool(AUTHENTICATED_SESSION_PARAMS)
-
-
-# ============================================================
-# Non-page APEX Endpoints
-# ============================================================
-
-BLOCKED_PATHS = {
-    "/wwv_flow.accept",
-    "/apex_authentication.logout",
-    "/apex_util.get_blob"
-}
-
-
 STATIC_EXTENSIONS = {
     ".css",
     ".js",
@@ -670,9 +466,6 @@ def is_blocked_page_url(url):
 
         normalized_path = path.rstrip("/")
 
-        if normalized_path in BLOCKED_PATHS:
-            return True
-
         path_segments = [
             segment.lower()
             for segment in path.split("/")
@@ -682,21 +475,9 @@ def is_blocked_page_url(url):
         if "separator" in path_segments:
             return True
 
-        if path.lower().endswith("/f"):
-            return True
-
         suffix = Path(path).suffix.lower()
 
         if suffix in STATIC_EXTENSIONS:
-            return True
-
-        if "/wwv_flow." in path:
-            return True
-
-        if "/apex_authentication." in path:
-            return True
-
-        if "/apex_util." in path:
             return True
 
         return False
@@ -1180,21 +961,8 @@ def get_applications_to_crawl():
 # Login URL
 # ============================================================
 
-# LOGIN_URL is taken directly from the environment when set (non-APEX
-# targets such as Survonex: e.g. https://my.survonex.ir/auth). Otherwise
-# it is built from the APEX workspace/login-app parameters.
-_LOGIN_URL_ENV = os.getenv("LOGIN_URL", "").strip()
-
-if _LOGIN_URL_ENV:
-
-    LOGIN_URL = _LOGIN_URL_ENV
-
-else:
-
-    LOGIN_URL = (
-        f"{TARGET_BASE_URL}/ords/r/"
-        f"{TARGET_WORKSPACE}/{TARGET_LOGIN_APP}/login"
-    )
+# Login URL is configured explicitly for each deployment.
+LOGIN_URL = os.getenv("LOGIN_URL", "").strip()
 
 
 # ============================================================
@@ -1229,7 +997,7 @@ def validate_configuration():
         or CRAWL_WAIT_MS < 0
         or MAX_INTERACTIVE_ELEMENTS_PER_PAGE <= 0
         or MAX_JS_CANDIDATES_PER_PAGE <= 0
-        or MAX_NETWORK_RECORDS <= 0
+        or MAX_NETWORK_RECREST API <= 0
         or MAX_REJECTED_URLS <= 0
     ):
         raise ValueError(
@@ -1282,20 +1050,8 @@ def validate_configuration():
                 "AUTH_MODE is 'otp'."
             )
 
-    # When LOGIN_URL is not set directly, the APEX workspace/login-app
-    # parameters are required to build it.
-    if (
-        not _LOGIN_URL_ENV
-        and not (
-            TARGET_WORKSPACE.strip()
-            and TARGET_LOGIN_APP.strip()
-        )
-    ):
-        raise ValueError(
-            "Either LOGIN_URL must be set directly, or both "
-            "TARGET_WORKSPACE and TARGET_LOGIN_APP must be provided "
-            "to build the APEX login URL."
-        )
+    if not LOGIN_URL:
+        raise ValueError("LOGIN_URL must be configured.")
 
 
 # ============================================================
@@ -1444,7 +1200,7 @@ def extract_url_candidates_from_text(text):
 
 
 # ============================================================
-# Inspect APEX Page Elements
+# Inspect Web Page Elements
 # ============================================================
 
 def inspect_page_elements(
@@ -2151,7 +1907,7 @@ def attach_network_monitor(
             if key in network_records:
                 return
 
-            if len(network_records) >= MAX_NETWORK_RECORDS:
+            if len(network_records) >= MAX_NETWORK_RECREST API:
                 return
 
             network_records[key] = {
@@ -2198,7 +1954,7 @@ def attach_network_monitor(
 
             if key not in network_records:
 
-                if len(network_records) >= MAX_NETWORK_RECORDS:
+                if len(network_records) >= MAX_NETWORK_RECREST API:
                     return
 
                 network_records[key] = {
@@ -2353,15 +2109,13 @@ def crawl_application(
     Links and JavaScript URLs are inspected and reported,
     but they are NEVER added to a crawl queue.
 
-    The authenticated APEX session is preserved when
+    The authenticated browser context is preserved when
     navigating to configured pages.
 
     start_url and start_frame are only used to reuse
     the already-loaded authenticated document when
     the first enabled configured page matches it.
     """
-
-    global AUTHENTICATED_SESSION_PARAMS
 
     app_id = application["id"]
 
@@ -2650,8 +2404,6 @@ def crawl_application(
     # context (cookies and web storage). The crawler does not use
     # technology-specific URL session identifiers.
 
-    AUTHENTICATED_SESSION_PARAMS = []
-
     print(
         "\nAuthenticated browser context retained:",
         bool(page.context.cookies())
@@ -2748,14 +2500,14 @@ def crawl_application(
                     preferred_frame_url = None
 
                     # --------------------------------------------
-                    # Apply authenticated APEX session
+                    # Reuse authenticated browser context
                     # --------------------------------------------
 
                     navigation_url = current_url
 
                     print(
-                        "Navigating with authenticated session:",
-                        bool(AUTHENTICATED_SESSION_PARAMS)
+                        "Authenticated browser context retained:",
+                        bool(page.context.cookies())
                     )
 
                     response = page.goto(
@@ -4180,8 +3932,6 @@ def create_failed_result(
 
 def authenticate_user(page):
 
-    global AUTHENTICATED_SESSION_PARAMS
-
     print(
         "\nOpening login page..."
     )
@@ -4254,7 +4004,7 @@ def authenticate_user(page):
     #   - captcha_only: click the login submit button right after the
     #     CAPTCHA is entered (Angular/SPA targets such as Survonex,
     #     which have no OTP step).
-    #   - otp (default): APEX-style flow -- request OTP, find the OTP
+    #   - otp (default): generic OTP flow -- request OTP, find the OTP
     #     modal/frame, enter the OTP code and submit it.
 
     if AUTH_MODE == "captcha_only":
@@ -4367,8 +4117,6 @@ def authenticate_user(page):
     # --------------------------------------------------------
     # Authentication state remains in the browser context.
     # No application-specific session identifier is injected into URLs.
-    AUTHENTICATED_SESSION_PARAMS = []
-
     print(
         "Authenticated browser context retained:",
         bool(page.context.cookies())
@@ -4703,10 +4451,6 @@ def process_manual_applications(
 # ============================================================
 
 def main(application_ids=None, wait_for_exit=True):
-
-    global AUTHENTICATED_SESSION_PARAMS
-
-    AUTHENTICATED_SESSION_PARAMS = []
 
     validate_configuration()
 

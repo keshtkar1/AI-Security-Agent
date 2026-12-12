@@ -198,7 +198,7 @@ class SecurityReportService:
         if not isinstance(value, str):
             return value
 
-        # Covers common APEX names such as p_session, plus custom names
+        # Covers common session names and custom names
         # containing session/token/password/secret/credential/cookie markers.
         sensitive_key = (
             r"[A-Za-z0-9_.-]*"

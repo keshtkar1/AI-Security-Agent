@@ -193,9 +193,9 @@ MAX_JS_CANDIDATES_PER_PAGE = int(
     )
 )
 
-MAX_NETWORK_RECREST API = int(
+MAX_NETWORK_RECORDS = int(
     get_optional_env(
-        "MAX_NETWORK_RECREST API",
+        "MAX_NETWORK_RECORDS",
         "5000"
     )
 )
@@ -394,11 +394,7 @@ def mask_url(url):
 
             query.append((key, value))
 
-        sanitized_path = re.sub(
-            r"(?i)(/ords/r/[^/?#]+/[^/?#]+/[^/?#]+/)\d{6,}(?=/|$)",
-            r"\1[MASKED]",
-            parsed.path
-        )
+        sanitized_path = parsed.path
 
         return urlunsplit((
             parsed.scheme,
@@ -997,7 +993,7 @@ def validate_configuration():
         or CRAWL_WAIT_MS < 0
         or MAX_INTERACTIVE_ELEMENTS_PER_PAGE <= 0
         or MAX_JS_CANDIDATES_PER_PAGE <= 0
-        or MAX_NETWORK_RECREST API <= 0
+        or MAX_NETWORK_RECORDS <= 0
         or MAX_REJECTED_URLS <= 0
     ):
         raise ValueError(
@@ -1907,7 +1903,7 @@ def attach_network_monitor(
             if key in network_records:
                 return
 
-            if len(network_records) >= MAX_NETWORK_RECREST API:
+            if len(network_records) >= MAX_NETWORK_RECORDS:
                 return
 
             network_records[key] = {
@@ -1954,7 +1950,7 @@ def attach_network_monitor(
 
             if key not in network_records:
 
-                if len(network_records) >= MAX_NETWORK_RECREST API:
+                if len(network_records) >= MAX_NETWORK_RECORDS:
                     return
 
                 network_records[key] = {
@@ -2585,7 +2581,8 @@ def crawl_application(
                 )
 
                 # ------------------------------------------------
-                # Refresh session if a new session appears
+                # ------------------------------------------------
+                # Page title
                 # ------------------------------------------------
 
                 # Page title
